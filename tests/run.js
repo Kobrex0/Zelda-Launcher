@@ -33,7 +33,7 @@ if (!["ws", "aedes", "websocket-stream", "fengari"].every(m => fs.existsSync("/t
 if (!fs.existsSync("/tmp/t/node_modules")) fs.symlinkSync("/tmp/ws/node_modules", "/tmp/t/node_modules");
 const copy = (from, to, re = /./) => { for (const f of fs.readdirSync(P + "/" + from)) if (re.test(f) && fs.statSync(P + "/" + from + "/" + f).isFile()) fs.copyFileSync(P + "/" + from + "/" + f, to + "/" + f); };
 copy("tests-tracker", "/tmp/t"); for (const d of ["tests-online", "tests-online/raum-oberflaeche", "tests-online/koop-masken", "tests-online/koop-randomizer"]) copy(d, "/tmp/t", /\.js$/);
-copy("tests-online/raum-zuruecksetzen", "/tmp/t", /^z.*\.js$/); copy("tests-grund", "/tmp/t", /^orakel\.js$/); copy("tests-grund", "/tmp/t/a", /^(t|konsole|konsole-helfer|controller|anleitung|bibliothek|update)\.js$/);
+copy("tests-online/raum-zuruecksetzen", "/tmp/t", /^z.*\.js$/); copy("tests-grund", "/tmp/t", /^orakel\.js$/); copy("tests-grund", "/tmp/t/a", /^(t|konsole|konsole-helfer|controller|anleitung|bibliothek|update|erststart)\.js$/);
 copy("tests-mods", "/tmp/t/m"); copy("tests-archipelago", "/tmp/ap"); copy("tests-randomizer", "/tmp/lab/t"); copy("tests-randomizer", "/tmp/lab", /^broker\.js$/);
 if (todo.some(r => r.area === "randomizer") && !fs.existsSync("/tmp/lab/v/lib")) sh("python3 -m venv /tmp/lab/v && /tmp/lab/v/bin/pip install -q lupa");
 
@@ -50,7 +50,7 @@ let broker; if (todo.some(r => r.area === "randomizer")) broker = cp.spawn("node
 
 const run = r => new Promise(done => {
   const log = LOGS + "/" + r.name.replace(/[ /]/g, "_") + ".log", out = fs.openSync(log, "w");
-  const c = cp.spawn("xvfb-run", ["-a", "node", r.file, ...r.args], { cwd: r.dir, env: { ...process.env, NODE_PATH, MM, ...r.env }, stdio: ["ignore", out, out], detached: true });
+  const c = cp.spawn("xvfb-run", ["-a", "node", r.file, ...r.args], { cwd: r.dir, env: { ...process.env, NODE_PATH, MM, ZL_KEINE_ERSTEINRICHTUNG: "1", ...r.env }, stdio: ["ignore", out, out], detached: true });
   let spaet = false; const t = setTimeout(() => { spaet = true; try { process.kill(-c.pid, "SIGKILL"); } catch (e) {} }, 300000);
   c.on("close", code => {
     clearTimeout(t); fs.closeSync(out);

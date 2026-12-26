@@ -30,6 +30,8 @@ let win, cfg = { romDirs: [], files: {}, cands: {}, lang: {}, custom: {}, emuPat
 const CFG_BAK = CFG + ".sicherung", readCfg = f => { const j = JSON.parse(fs.readFileSync(f, "utf8")); if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("keine Einstellungen"); return j; };
 try { cfg = Object.assign(cfg, readCfg(CFG)); }
 catch (e) { if (fs.existsSync(CFG)) try { fs.copyFileSync(CFG, CFG + ".defekt"); cfg = Object.assign(cfg, readCfg(CFG_BAK)); fs.copyFileSync(CFG_BAK, CFG); } catch (x) { console.error("Einstellungen:", x.message); } }
+// Allererster Start auf diesem Gerät: erst Datenordner und Desktop-Verknüpfung klären, danach startet der Launcher neu
+if (require("./erststart.js").start({ data: DATA, cfgFile: CFG, cfg, first: INSTANCE === 1 })) return;
 // 1.0: Der Datenordner heißt jetzt Dokumente\Boat2Frendian (vorher Dokumente\Zelda Launcher). Normalerweise benennt
 // ZUSAMMENSETZEN.bat (über ORDNER-UMBENENNEN.bat) ihn um. Hat das nicht geklappt, versucht es der Launcher selbst (nur wenn er nicht selbst darin liegt).
 // Danach werden alle gespeicherten Pfade, die in den alten Ordner zeigen, auf den neuen umgeschrieben.
