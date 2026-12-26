@@ -31,7 +31,7 @@ contextBridge.exposeInMainWorld("api", {
   padInfo: i => ipcRenderer.invoke("pad-info", i),
   emuOpen: inv("emu-open"), dirChange: inv("dir-change"), dirReset: inv("dir-reset"), dirOpen: (k, sub) => ipcRenderer.invoke("dir-open", k, sub),
   onGbaStatus: (fn) => ipcRenderer.on("gba-status", (_, d) => fn(d)), clipRead: () => ipcRenderer.invoke("clip-read"), olog: (src, t) => ipcRenderer.send("olog", src, String(t)), turnGet: () => ipcRenderer.invoke("turn-get"), turnSet: t => ipcRenderer.invoke("turn-set", t), onGbaInvites: (fn) => ipcRenderer.on("gba-invites", (_, d) => fn(d)), onGbaClosed: (fn) => ipcRenderer.on("gba-closed", () => fn()), tunStart: o => ipcRenderer.invoke("tun-start", o), tunStop: () => ipcRenderer.invoke("tun-stop"), tunDrop: seat => ipcRenderer.send("tun-drop", seat), onTunStatus: fn => ipcRenderer.on("tun-status", (_, d) => fn(d)),
-  konList: inv("konsole-list"), konHome: inv("konsole-home"), konResume: inv("konsole-resume"), konClose: inv("konsole-close"), konSet: inv("konsole-set"), onKonsole: fn => ipcRenderer.on("konsole", (_, d) => fn(d)),
+  konList: inv("konsole-list"), konHome: inv("konsole-home"), konResume: inv("konsole-resume"), konClose: inv("konsole-close"), konSet: inv("konsole-set"), konStream: inv("konsole-stream"), onKonsole: fn => ipcRenderer.on("konsole", (_, d) => fn(d)),
   onProgress: (fn) => ipcRenderer.on("emu-progress", (_, d) => fn(d)),
   onRun: (fn) => ipcRenderer.on("game-run", (_, d) => fn(d)),
   onError: (fn) => ipcRenderer.on("game-error", (_, d) => fn(d))

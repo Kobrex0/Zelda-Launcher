@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-set "VER=2.02"
+set "VER=2.03"
 title Boat2Frendian %VER% zusammensetzen
 tasklist /fi "imagename eq The Legend of Zelda Launcher.exe" 2>nul | find /i "Zelda" >nul && (
   echo Bitte schliesse zuerst den alten Launcher und starte diese Datei dann noch einmal.

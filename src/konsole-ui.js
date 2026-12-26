@@ -1,7 +1,7 @@
 /* Konsolen-Modus: Übergang beim Starten und Zurückkehren, „Weiterspielen“ und „Schließen“ neben dem Spielknopf, Leiste für laufende Spiele.
    Der Ablauf liegt in konsole.js, die Fensterarbeit im Helfer. Wird nach allen anderen Oberflächen-Dateien geladen. */
 (function () {
-  var KS = {}, OV = null, late = 0; // KS: Titel -> laufendes Spiel
+  var KS = {}, OV = null, late = 0, MI = null, LAST = {}; // KS: Titel -> laufendes Spiel, MI: laufendes Abbild, LAST: letztes Bild je Spiel
   function game(t) { return ALL.find(function (g) { return g.t === t; }); }
   function calm() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
@@ -17,6 +17,7 @@
     var g = game(t), c = g && cover(g); OV = el("div", "kons"); OV.dataset.t = t;
     if (c) { var im = el("img"); im.src = c; im.alt = ""; OV.appendChild(im); }
     var b = el("div", "konsb"); b.appendChild(el("b", null, t)); b.appendChild(el("span", "konsd")); b.setAttribute("role", "status"); OV.appendChild(b);
+    if (LAST[t]) { OV.appendChild(LAST[t]); OV.classList.add("konsbild"); }
     var z = btn("left", "Zur Bibliothek", "sm konsz hide", function () { back(t); }); OV.appendChild(z);
     document.body.appendChild(OV); var me = OV;
     if (!calm()) me.animate([{ clipPath: clip(spot(t)), opacity: .4 }, { clipPath: "inset(0px round 0px)", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
@@ -29,6 +30,28 @@
     if (calm()) return me.remove();
     me.animate([{ clipPath: "inset(0px round 0px)", opacity: 1 }, { clipPath: clip(spot(t)), opacity: 0 }], { duration: 300, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).onfinish = function () { me.remove(); };
     setTimeout(function () { me.remove(); }, 600);
+  }
+  // Abbild zum Streamen: Discord und OBS nehmen genau ein Fenster auf, das Spiel hat aber sein eigenes. Deshalb zeigt der Launcher hinter dem Spiel dessen Bild.
+  function mirrorOff() {
+    var m = MI; if (!m) return; MI = null; clearTimeout(m.again);
+    if (m.video && m.video.videoWidth) { // letztes Bild behalten: für den Übergang zur Bibliothek und beim Weiterspielen
+      var c = el("canvas"); c.width = m.video.videoWidth; c.height = m.video.videoHeight; c.getContext("2d").drawImage(m.video, 0, 0); if (KS[m.t]) LAST[m.t] = c;
+      if (m.video.parentNode) m.video.replaceWith(c);
+    }
+    if (m.stream) m.stream.getTracks().forEach(function (x) { x.stop(); });
+  }
+  function mirror(d) {
+    if (MI && MI.cap === d.cap && MI.t === d.title) return; mirrorOff(); if (!d.cap || !OV) return;
+    var m = MI = { t: d.title, cap: d.cap, n: 0 };
+    (function go() {
+      function again() { if (MI !== m || ++m.n > 5) return; clearTimeout(m.again); m.again = setTimeout(go, 1000); }
+      navigator.mediaDevices.getUserMedia({ audio: false, video: { mandatory: { chromeMediaSource: "desktop", chromeMediaSourceId: d.cap, maxWidth: 1920, maxHeight: 1080, maxFrameRate: 60 } } }).then(function (s) {
+        if (MI !== m || !OV) return s.getTracks().forEach(function (x) { x.stop(); });
+        var v = el("video"), me = OV; v.muted = true; v.autoplay = true; v.srcObject = s; m.stream = s; s.getTracks()[0].onended = again;
+        v.onplaying = function () { m.n = 0; if (m.video && m.video !== v) m.video.remove(); m.video = v; me.classList.add("konsbild"); [].forEach.call(me.querySelectorAll("canvas"), function (c) { c.remove(); }); };
+        me.appendChild(v);
+      }).catch(function (e) { console.warn("Abbild:", e.message); again(); });
+    })();
   }
   function back(t) { var k = KS[t]; if (k && k.state === "play") api.konHome(k.pid); shut(); }
   // Solange das Spiel zu sehen ist, soll die Seite dahinter nichts von Tastatur und Controller mitbekommen
@@ -72,10 +95,11 @@
   }
   function redraw(t) { var y = window.scrollY; if (view === "game" && curGame && curGame.t === t) { drawGame(curGame); window.scrollTo(0, y); } bar(); }
   api.onKonsole(function (d) {
-    var t = d.title, old = KS[t];
-    if (d.state === "gone") { if (!old || old.pid === d.pid) delete KS[t]; } else KS[t] = d;
+    var t = d.title, old = KS[t]; if (d.halt) { if (MI && MI.t === t) mirrorOff(); return; }
+    if (d.state !== "play" && MI && MI.t === t) mirrorOff();
+    if (d.state === "gone") { delete LAST[t]; if (!old || old.pid === d.pid) delete KS[t]; } else KS[t] = d;
     redraw(t);
-    if (d.embed && (d.state === "start" || d.state === "back" || d.state === "play")) open(t);
+    if (d.embed && (d.state === "start" || d.state === "back" || d.state === "play")) { open(t); if (d.state === "play") mirror(d); }
     else if (OV && OV.dataset.t === t) { if (d.state === "home") mark(t); shut(); }
     if (d.state === "ask") toast(t + ": Im Spiel ist noch eine Frage offen.");
     if (d.state === "stuck") toast(t + " reagiert nicht. „Sofort beenden“ schließt es ohne zu speichern.");
@@ -87,5 +111,6 @@
   (function () {
     var cb = $("konsOn"); if (!cb) return; api.konSet().then(function (v) { cb.checked = v; });
     cb.onchange = function () { api.konSet(cb.checked).then(function (v) { cb.checked = v; }); };
+    var cs = $("konsStream"); api.konStream().then(function (v) { cs.checked = v; }); cs.onchange = function () { api.konStream(cs.checked).then(function (v) { cs.checked = v; }); };
   })();
 })();
