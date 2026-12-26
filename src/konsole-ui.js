@@ -95,7 +95,7 @@
   }
   function redraw(t) { var y = window.scrollY; if (view === "game" && curGame && curGame.t === t) { drawGame(curGame); window.scrollTo(0, y); } bar(); }
   api.onKonsole(function (d) {
-    var t = d.title, old = KS[t];
+    var t = d.title, old = KS[t]; if (d.halt) { if (MI && MI.t === t) mirrorOff(); return; }
     if (d.state !== "play" && MI && MI.t === t) mirrorOff();
     if (d.state === "gone") { delete LAST[t]; if (!old || old.pid === d.pid) delete KS[t]; } else KS[t] = d;
     redraw(t);

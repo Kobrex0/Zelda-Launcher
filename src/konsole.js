@@ -54,7 +54,8 @@ function front(x) {
   w.focus(); w.webContents.focus();
 }
 const newest = f => [...S.values()].filter(f).sort((a, b) => b.last - a.last)[0];
-function home(x) { if (x.state === "play" && x.embed) send("home " + x.pid + " " + (x.online ? 0 : 1)); }
+function home(x) { if (x.state !== "play" || !x.embed) return; const w = H.win(); if (H.cfg().konStream === true && w && !w.isDestroyed()) w.webContents.send("konsole", Object.assign(pub(x), { halt: true })); // Abbild anhalten, bevor das Spielfenster verschwindet, sonst blitzt es schwarz auf
+  send("home " + x.pid + " " + (x.online ? 0 : 1)); }
 async function resume(x) {
   if (x.busy || !["home", "play", "open", "ask", "stuck"].includes(x.state)) return; x.busy = true; x.byMin = false;
   try { S.forEach(y => { if (y !== x) home(y); }); if (x.embed) { set(x, "back"); await wait(300); } if (S.has(x.pid)) send("resume " + x.pid); } finally { x.busy = false; }
