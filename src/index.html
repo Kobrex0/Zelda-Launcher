@@ -1293,6 +1293,7 @@ html[data-d-game="alt"] .tned{margin-left:28px}
 .kons img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
 .konsb{position:absolute;left:0;right:0;bottom:12%;display:flex;flex-direction:column;align-items:center;gap:14px;color:#fff;font-size:26px;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.7)}.konsb b{font-weight:600}
 .konsd{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;animation:konsd .9s linear infinite}@keyframes konsd{to{transform:rotate(1turn)}}
+.kons video,.kons canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.kons.konsbild .konsb{display:none}
 html:has(.kons:not(.konsweg)){overflow:hidden}body:has(.kons:not(.konsweg)) #toast{display:none}body:has(#konsbar) #toast{bottom:96px}
 .konsz{position:absolute;left:16px;top:16px}
 #konsbar{position:sticky;bottom:12px;z-index:40;display:flex;flex-direction:column;gap:8px;margin-top:16px}
@@ -1592,6 +1593,8 @@ html:has(.kons:not(.konsweg)){overflow:hidden}body:has(.kons:not(.konsweg)) #toa
    <div class="set-sec" data-cat="controller"><h3>Controller</h3><p class="note">Xbox-, PlayStation-, Switch-Pro- und andere Controller werden automatisch erkannt. Drück eine Taste, falls dein Controller noch nicht auftaucht.</p><div id="padBox"></div></div>
    <div class="set-sec" data-cat="fenster"><h3>Konsolen-Modus</h3><label class="modown"><input type="checkbox" id="konsOn"><span>Spiele im Launcher-Fenster zeigen</span></label>
     <p class="note">Das Spiel füllt das Launcher-Fenster. Zurück zur Bibliothek kommst du mit dem Home-Knopf am Controller, mit Strg+Pos1 (oder Strg+Umschalt+H), oder indem du Ansicht und Menü eine Sekunde lang hältst. Das Spiel ist dann angehalten, online läuft es weiter. Nochmal drücken führt zurück ins Spiel. F11 oder Alt+Enter schaltet auch im Spiel das Vollbild um.</p>
+    <label class="modown"><input type="checkbox" id="konsStream"><span>Zum Streamen: Spiel auch im Launcher-Fenster abbilden</span></label>
+    <p class="note">Wenn du in Discord oder OBS das Launcher-Fenster überträgst, sehen die anderen damit auch das Spiel und den Wechsel zurück zur Bibliothek. Das kostet etwas Leistung, deshalb nur zum Streamen einschalten. Fehlt der Ton, übertrage stattdessen den ganzen Bildschirm.</p>
     <p class="note">Beim Xbox-Controller öffnet Windows mit dem Home-Knopf zusätzlich die Game Bar. Ausschalten kannst du das in den Windows-Einstellungen unter „Spiele“ → „Game Bar“.</p>
     <p class="note">Ein eigenes Fenster behalten: Dolphin und Azahar im Online-Raum und Spiele mit Archipelago, weil du dort die Menüs und Fenster daneben brauchst.</p></div>
    <div class="set-sec" data-cat="bilder"><h3 class="set-h"><span>Bilder</span><button id="covDirBtn" class="btn sm" type="button"><svg class="ic s14" aria-hidden="true"><use href="#i-folder"/></svg><span>Cover-Ordner öffnen</span></button></h3><p class="note">Der Launcher nimmt die Cover aus dem Cover-Ordner (änderbar unter „Speicherorte“), ein Unterordner pro Spiel. Neue Bilder erscheinen, sobald du wieder ins Fenster klickst.</p><p class="path" id="covDir"></p></div>

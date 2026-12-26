@@ -27,7 +27,8 @@ function startHelper() {
     startHelper.t = Date.now(); S.forEach(x => { if (x.embed && x.state !== "start") send("recover " + x.pid + " " + (x.hwnd || 0)); }); S.forEach(x => send("add " + x.pid + " " + (x.embed ? 1 : 0))); };
   c.on("error", lost); c.on("exit", lost);
 }
-const pub = x => ({ pid: x.pid, title: x.title, state: x.state, embed: x.embed, online: x.online });
+// cap: Fenster des Spiels für das Abbild im Launcher (zum Streamen, siehe konsole-ui.js)
+const pub = x => ({ pid: x.pid, title: x.title, state: x.state, embed: x.embed, online: x.online, cap: x.embed && x.hwnd && H.cfg().konStream === true ? "window:" + x.hwnd + ":0" : "" });
 function tell(x) { const w = H.win(); if (w && !w.isDestroyed()) w.webContents.send("konsole", pub(x)); }
 function set(x, state) {
   if (state === "home" && !x.online && x.embed) x.since = x.since || Date.now(); else if (x.since) { x.paused += Date.now() - x.since; x.since = 0; }
@@ -40,8 +41,9 @@ function hear(l) {
   if (m === "MIN") { S.forEach(y => { if (y.embed && y.state === "play") { y.byMin = true; home(y); } }); return; }
   if (m === "RESTORE") { S.forEach(y => { if (y.byMin) { y.byMin = false; if (y.state === "home") resume(y); } }); return; }
   if (!x) return;
-  if (m === "SHOWN") { x.last = Date.now(); if (x.state !== "closing") set(x, "play"); }
+  if (m === "SHOWN") { x.last = Date.now(); if (Number(h)) x.hwnd = h; if (x.state !== "closing") set(x, "play"); }
   else if (m === "DIALOG" || m === "NOWIN") set(x, "open"); // Das Programm fragt erst etwas, oder es hat kein passendes Fenster: Launcher freigeben
+  else if (m === "GO") resume(x);
   else if (m === "PAUSED") { x.hwnd = h; set(x, "home"); front(x); }
   else if (m === "ASK") set(x, "ask");
   else if (m === "STUCK") set(x, "stuck");
@@ -57,9 +59,10 @@ async function resume(x) {
   if (x.busy || !["home", "play", "open", "ask", "stuck"].includes(x.state)) return; x.busy = true; x.byMin = false;
   try { S.forEach(y => { if (y !== x) home(y); }); if (x.embed) { set(x, "back"); await wait(300); } if (S.has(x.pid)) send("resume " + x.pid); } finally { x.busy = false; }
 }
+// Ob der Launcher gerade zu sehen ist, weiß der Helfer: Er meldet GO (weiterspielen) oder holt erst den Launcher nach vorn
 function toggle() {
   const cur = newest(x => x.embed && x.state === "play"); if (cur) return home(cur);
-  const w = H.win(), last = newest(x => x.embed && x.state === "home"); if (last && w && !w.isDestroyed() && w.isFocused()) resume(last);
+  const last = newest(x => x.embed && ["home", "open", "ask", "stuck"].includes(x.state)); if (last) send("toggle " + last.pid);
 }
 function close(x, force) {
   if (force) { set(x, "closing"); if (!send("kill " + x.pid)) x.ch.kill("SIGKILL"); return; }
@@ -92,6 +95,7 @@ module.exports = {
     ipcMain.handle("konsole-list", () => [...S.values()].map(pub));
     ipcMain.handle("konsole-home", by(home)); ipcMain.handle("konsole-resume", by(x => { resume(x); })); ipcMain.handle("konsole-close", by((x, f) => close(x, f === true)));
     ipcMain.handle("konsole-set", async (_, v) => { if (typeof v === "boolean") { H.cfg().konsole = v; await H.save(); } return H.cfg().konsole !== false; });
+    ipcMain.handle("konsole-stream", async (_, v) => { if (typeof v === "boolean") { H.cfg().konStream = v; await H.save(); S.forEach(tell); } return H.cfg().konStream === true; });
   },
   // Kommt dieser Start ins Launcher-Fenster? Nicht, wenn man die Menüs des Programms oder weitere Fenster daneben braucht.
   wants: (emu, mode, custom, menus) => on() && !menus && mode !== "netplay" && mode !== "ap" && !["ukmm", "bizhawk"].includes(emu),
