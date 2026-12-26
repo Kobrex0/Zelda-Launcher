@@ -224,7 +224,9 @@ const alle = title => [...new Set([0, 1, 2, 3].filter(i => T.get(title, i)).map(
 function init(h) {
   H = h; KARTEN.init({ dir: () => path.join(POP.dir(), "b2f-karten"), download }); BILDER.init({ dir: () => path.join(POP.dir(), "b2f-symbole"), download, quelle: KARTEN.quelle });
   const on = (n, f) => ipcMain.handle(n, (_, ...a) => f(...a));
-  QUESTS.init({ cfg: H.cfg, save: H.save, win: H.win, file: path.join(H.dataDir, "quests.json"), how: (title, name, emu) => { const R = !(H.cfg().custom || {})[title] && reading(title, name, emu); return R ? R.how : null; } });
+  QUESTS.init({ cfg: H.cfg, save: H.save, win: H.win, file: path.join(H.dataDir, "quests.json"), how: (title, name, emu) => { const R = !(H.cfg().custom || {})[title] && reading(title, name, emu); return R ? R.how : null; },
+    // Die PC-Ports speichern lesbar: So stimmt der Quest-Helfer schon beim Öffnen, nicht erst nach dem nächsten Spielstart
+    jetzt: (title, name, emu, ab) => { const R = !(H.cfg().custom || {})[title] && reading(title, name, emu); return R && (emu === "soh" || emu === "2s2h") ? READ.liesShip(SAVES.gameDir({ t: title }), R.how, QUESTS.stellen(name), ab) : null; } });
   on("tracker-info", (title, emu) => {
     const G = T.get(String(title), 0); if (!G) return null; const R = reading(title, T.name(title, 0), emu);
     return { on: isOn(title), pop: POP.ok(), karte: KARTEN.hat(T.name(title, 0)), fehlt: G ? alle(title).some(fehlt) : false, quelle: KARTEN.quelle(T.name(title, 0)), version: POP.version(), how: (H.cfg().custom || {})[title] ? null : R && HOW[R.how] };
