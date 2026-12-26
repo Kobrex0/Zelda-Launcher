@@ -9,103 +9,103 @@
 - Der Turm öffnet sich nur einmal, und zwar spät. => Warte bis zum 3. Tag um Mitternacht, flieg mit der Deku-Blume hinauf und geh hinein. Triff das Horror-Kid mit einer Blase, damit es die Okarina fallen lässt. Dann spielst du die Hymne der Zeit. {time}
 * m2 | Wieder du selbst | Unruh-Stadt | | ocarina | healing
 ? Jemand hat dir vor drei Tagen etwas versprochen.
-- Du hast, was der Händler im Uhrturm wollte. => Sprich im Uhrturm mit dem Maskenhändler. Er bringt dir das Lied der Befreiung bei, und du bekommst deine Gestalt und die Deku-Maske zurück. {deku}
+- Du hast, was der Händler im Uhrturm wollte. => Sprich im Uhrturm mit dem Maskenhändler. Er bringt dir das Lied der Befreiung bei, und du bekommst deine Gestalt und die Deku-Schale zurück. {deku}
 * m3 | Der vergiftete Sumpf | Sümpfe des Vergessens | | deku | sonata
 ? Deine Fee hat vier Himmelsrichtungen gehört. Fang mit der wärmsten an.
-- Bei den Bootsfahrten im Süden fehlt jemand. => Geh nach Süden in den Sumpf zum Haus der Bootsfahrten. Koume liegt verletzt im Mysteriösen Wald hinter dem Hexenladen, folge dort dem Affen.
+- Bei den Bootsfahrten im Süden fehlt jemand. => Geh nach Süden in den Sumpf zum Sumpf-Infocenter. Koume liegt verletzt im Mysteriösen Wald hinter dem Hexenladen, folge dort dem Affen.
 - Sie braucht Medizin, und ihre Schwester braut welche. => Sag Kotake im Hexenladen Bescheid, bring Koume das rote Elixier und fahr dann mit dem Boot zum Deku-Palast. {@w12.4|pictobox}
-- Im Palast sitzt jemand zu Unrecht im Käfig. => Schleich als Deku durch die Gärten (rechte Seite). Mit einer Zauberbohne vom Verkäufer in der Höhle kommst du außen hinauf und von oben zum Käfig. Sprich mit dem Affen und spiel als Deku. Er lehrt dich die Sonate des Erwachens. {sonata}
+- Im Palast sitzt jemand zu Unrecht im Käfig. => Schleich als Deku durch die Gärten (rechte Seite). Kauf beim Verkäufer in der Höhle eine Wundererbse, pflanz sie außen in weiche Erde und gieß sie mit Wasser aus einer Flasche: So kommst du hinauf und von oben zum Käfig. Sprich mit dem Affen und spiel als Deku. Er lehrt dich die Sonate des Erwachens. {sonata}
 * m4 | Dämmerwald-Tempel | Dämmerwald | | sonata | odolwa
 ? Ein Lied weckt, was im Sumpf versunken ist.
-@1 - Eine Eule hat noch ein Lied für dich. => Lies auf dem Weg zum Dämmerwald die Steintafel bei der Eule und lerne die Hymne des Fluges. {soaring}
-@2 - Eine Eule hat noch ein Lied für dich. => Die Eule am Anfang des Sumpfs bringt dir die Hymne des Fluges bei. {soaring}
+@1 - Eine Eule hat noch ein Lied für dich. => Lies auf dem Weg zum Dämmerwald die Steintafel bei der Eule und lerne das Lied der Schwingen. {soaring}
+@2 - Eine Eule hat noch ein Lied für dich. => Die Eule am Anfang des Sumpfs bringt dir das Lied der Schwingen bei. {soaring}
 - Auf der Plattform mit dem Deku-Zeichen wird Musik erwartet. => Flieg im Dämmerwald von Blume zu Blume zur großen Plattform und spiel als Deku die Sonate. Der Tempel steigt auf.
 - Im Tempel hilft Feuer weiter, aber du hast noch keins. Eine Waffe trägt es. => Hol den Heldenbogen (hinter dem Dinolfos). Schieß Pfeile durch Fackelflammen, um andere Fackeln anzuzünden, und reinige so das Wasser. {bow}
 - Der Wächter hasst es, wenn du verschwindest. => Odolwa: Versteck dich als Deku in einer Blume, wirf von oben Nüsse, oder schieß als Mensch Pfeile und schlag dann zu. {odolwa}
 * m5 | Die gerettete Prinzessin | Dämmerwald | | odolwa | @w93.1|goron
 ? Im Tempel ist noch jemand, der nach Hause will.
 - Hinter dem Endgegner geht es noch weiter. => Zerschneide im Raum nach Odolwa die Ranken und steck die Deku-Prinzessin in eine leere Flasche. Bring sie in den Deku-Palast. Das ist freiwillig, öffnet aber eine Nebenquest.
-* m6 | Das gefrorene Gebirge | Schneeberg | | odolwa | goron
+* m6 | Das gefrorene Gebirge | Pic Hibernia | | odolwa | goron
 ? Der Norden friert. Mitten im Frühling.
-- Der Weg nach Norden ist mit Eis versperrt, das nicht am Boden hängt. => Triff mit Pfeilen den Eiszapfen über dem Eisblock und spreng die Schneebälle mit Bomben (Bombenladen, 50 Rubine). So erreichst du das Bergdorf. {bombs}
-- Beim Goronendorf fliegt jemand voraus. => Folge der Eule rechts im Goronendorf: Ihre Federn zeigen die unsichtbaren Plattformen zur Höhle. Dort liegt das Auge der Wahrheit. {lens}
-- Jetzt siehst du auch die, die nicht mehr leben. => Schau mit dem Auge der Wahrheit nach dem Geist von Darmani im Goronendorf und folge ihm bis zur Wand im Bergdorf. Dort gibt es unsichtbare Sprossen. Spiel oben in der Höhle das Lied der Befreiung. {goron}
-* m7 | Das weinende Goronen-Kind | Schneeberg | | goron | lullaby
-? Im Goronendorf kann keiner schlafen.
-- Das Kind will seinen Vater, und der steckt draußen im Kalten. => Verschieb als Gorone den Grabstein bei Darmani und füll heißes Quellwasser in eine Flasche. Tau damit den Ältesten auf, der in einem großen Schneeball bei den Zwillingsinseln steckt. {hot}
-- Er kennt nur den Anfang. => Lerne vom Ältesten den Anfang des Wiegenlieds und spiel ihn als Gorone dem Kind im Goronen-Schrein vor. Es bringt dir den Rest bei. {lullaby}
-* m8 | Schneeberg-Tempel | Schneeberg | | lullaby | goht
+- Der Weg nach Norden ist mit Eis versperrt, das nicht am Boden hängt. => Triff mit Pfeilen den Eiszapfen über dem Eisblock und spreng die Schneebälle mit Bomben (Bombenladen, 50 Rubine). So erreichst du die Bergsiedlung. {bombs}
+- Beim Goronen-Dorf fliegt jemand voraus. => Folge der Eule rechts im Goronen-Dorf: Ihre Federn zeigen die unsichtbaren Plattformen zur Höhle. Dort liegt das Auge der Wahrheit. {lens}
+- Jetzt siehst du auch die, die nicht mehr leben. => Schau mit dem Auge der Wahrheit nach dem Geist von Darmani im Goronen-Dorf und folge ihm bis zur Wand in der Bergsiedlung. Dort gibt es unsichtbare Sprossen. Spiel oben in der Höhle das Lied der Befreiung. {goron}
+* m7 | Das weinende Goronen-Kind | Pic Hibernia | | goron | lullaby
+? Im Goronen-Dorf kann keiner schlafen.
+- Das Kind will seinen Vater, und der steckt draußen im Kalten. => Verschieb als Gorone den Grabstein bei Darmani und füll heißes Quellwasser in eine Flasche. Tau damit den Ältesten auf, der in einem großen Schneeball steckt: am 1. Tag beim Eingang vom Goronen-Dorf, am 2. bei den Zwillingsinseln, am 3. in der Bergsiedlung bei der Eule. {hot}
+- Er kennt nur den Anfang. => Lerne vom Ältesten den Anfang des Schlummerlieds und spiel ihn als Gorone dem Kind im Goronen-Schrein vor. Es bringt dir den Rest bei. {lullaby}
+* m8 | Pic-Hibernia-Tempel | Pic Hibernia | | lullaby | goht
 ? Auch der stärkste Wind wird einmal müde.
-- Hier pustet jemand, den du nur nicht siehst. => Roll als Gorone über die Schanzen zum Schneeberg und spiel dort das Wiegenlied. Der unsichtbare Riese schläft ein, und der Weg ist frei.
+- Hier pustet jemand, den du nur nicht siehst. => Roll als Gorone über die Schanzen zum Pic Hibernia und spiel dort das Schlummerlied. Der unsichtbare Riese schläft ein, und der Weg ist frei.
 - Im Tempel braucht vieles Wärme. => Hol die Feuerpfeile (Zauberer Wizzrobe). Die Säule in der Mitte wird niedriger, wenn du als Gorone Stücke herausschlägst. {firearrow}
 - Tau ihn auf und bleib dran. => Goht: Tau ihn mit einem Feuerpfeil auf, roll als Gorone mit Stacheln hinterher und ramm ihn. Sammle unterwegs Magie. {goht}
 * m9 | Der Weg nach Westen | Romani-Ranch | | goht | epona
 ? Ein alter Freund mit vier Beinen wartet auf dich.
-- Der große Felsen an der Milchstraße braucht etwas Größeres als Bomben. => Lass dir als Gorone im Goronendorf ein Pulverfass geben und besteh die Prüfung. Spreng damit am 1. oder 2. Tag den Felsen auf der Milchstraße. Am 3. Tag ist er von allein weg. {keg}
-- Auf der Ranch übt jemand mit Pfeil und Bogen. => Sprich mit Romani, mach das Schießen auf die Ballons mit und lerne Eponas Lied. Mit Epona springst du über den Zaun im Westen. {epona}
+- Der große Felsen an der Milchstraße braucht etwas Größeres als Bomben. => Lass dir als Gorone im Goronen-Dorf ein Pulverfass geben und besteh die Prüfung. Spreng damit den Felsen auf der Milchstraße, und zwar gleich am 1. Tag: Nur dann hat Romani auf der Ranch Zeit für dich. Dreh also vorher die Zeit zurück. {keg}
+- Auf der Ranch übt jemand mit Pfeil und Bogen. => Sprich am 1. Tag, solange es hell ist, mit Romani, mach das Schießen auf die Ballons mit und lerne Eponas Lied. Mit Epona springst du über den Zaun im Westen. {epona}
 * m10 | Der Musiker am Strand | Schädelküste | | epona | zora
 ? Über dem Wasser kreisen Möwen.
 - Jemand treibt im Meer. => Schieb den Zora Mikau an den Strand und spiel ihm das Lied der Befreiung vor. {zora}
 * m11 | Die gestohlenen Eier | Schädelküste | | zora | bossanova
 ? Eine Sängerin hat ihre Stimme verloren, und Piraten haben damit zu tun.
 - Der Eingang der Piraten liegt unter Wasser. => Schwimm als Zora an der Küste entlang und ramm die Bretterwand unter Wasser. So kommst du in die Piratenfestung.
-- Der Raum der Anführerin leert sich, wenn es summt. => Schieß in der Festung durch das Gitter auf das Wespennest über dem Thron. Dann liegt in der Truhe unten der Enterhaken. {hookshot}
+- Der Raum der Anführerin leert sich, wenn es summt. => Schieß in der Festung durch das Gitter auf das Wespennest über dem Thron. Dann liegt in der Truhe unten der Fanghaken. {hookshot}
 - Sieben Eier, zwei Verstecke. => Vier Eier sind in der Piratenfestung (Räume mit Aquarien), jedes braucht eine Flasche. Die anderen drei haben Seeschlangen am Zackenfelsen.
 - Durch das trübe Wasser hilft dir ein kleiner Gefangener. => Gib dem Fischer an der Küste ein Foto von einer Piratin, dann bekommst du das Seepferdchen. Lass es am Zackenfelsen frei und folge ihm. Besieg dort die Seeschlangen.
-- Bring sie dorthin, wo jemand Fische erforscht. => Wirf alle sieben Eier im Meereslabor ins große Becken, innerhalb derselben drei Tage. Schau als Zora zu und lerne die Bossa Nova der Zoras. {bossanova}
+- Bring sie dorthin, wo jemand Fische erforscht. => Wirf alle sieben Eier im Meereslabor ins große Becken, innerhalb derselben drei Tage. Schau als Zora zu und lerne die Bossa Nova der Kaskaden. {bossanova}
 * m12 | Schädelbucht-Tempel | Schädelbucht | | bossanova | gyorg
 ? Manche Inseln haben Augen.
-- Lulu wartet am Ufer vor der Zora-Halle. => Spiel am Zora-Kap als Zora neben Lulu die Bossa Nova. Eine Schildkröte taucht auf, zieh dich mit dem Enterhaken hinauf.
+- Lulu wartet am Ufer vor der Zora-Halle. => Spiel am Kap Zora als Zora neben Lulu die Bossa Nova. Eine Schildkröte taucht auf, zieh dich mit dem Fanghaken hinauf.
 - Rohre, Ventile und Strömung gehören zusammen. => Dreh die farbigen Ventile, um die Strömung zu lenken. Hol die Eispfeile, sie bauen dir Eisschollen und halten Wasser an. {icearrow}
 - Unten ist er stark, oben ist er blind. => Gyorg: Betäub ihn mit Pfeilen von der Plattform, tauch als Zora ab und ramm ihn mit dem elektrischen Schild. {gyorg}
 * m13 | Der Friedhof der Krieger | Ikana | | gyorg | garo storms captain
 ? Im Osten ruhen Soldaten, aber nicht besonders gut.
 - Zwei Brüder auf Pferden haben etwas, das Geister lockt. => Schlag die Gorman-Brüder beim Pferderennen an der Milchstraße (10 Rubine, mit Epona). Du bekommst die Garo-Maske. {garo}
-- Ein sehr großer Schläfer versperrt dir oben den Weg. => Spiel auf dem Friedhof von Ikana hinten beim riesigen Skelett die Sonate des Erwachens. Hol Skull Keeta ein und besieg ihn, dann bekommst du in der Truhe die Hauptmanns-Maske. {captain}
-- Mit der richtigen Mütze hören die kleinen Skelette auf dich. => Befiehl den Stalkindern in der 1. Nacht mit der Hauptmanns-Maske, das Grab zu öffnen. Besieg unten den Eisenprinz und lies bei Flat die Hymne des Sturms. {storms}
+- Ein sehr großer Schläfer versperrt dir oben den Weg. => Spiel auf dem Friedhof von Ikana hinten beim riesigen Skelett die Sonate des Erwachens. Hol Skull Keeta ein und besieg ihn, dann bekommst du in der Truhe den Helm des Hauptmanns. {captain}
+- Mit der richtigen Mütze hören die kleinen Skelette auf dich. => Befiehl den Stalkindern in der 1. Nacht mit dem Helm des Hauptmanns, das Grab zu öffnen. Besieg unten den Eisenprinz und lies bei Flat die Hymne des Sturms. {storms}
 * m14 | Das tote Tal | Ikana | | garo storms | gibdo
 ? Ein Lied, das Wasser bringt, und ein Haus, das ohne Wasser schweigt.
-- Der Geist an der Klippe will jemanden aus seinem Volk sehen. => Zeig dem Geist vor der hohen Wand die Garo-Maske, dann erscheint ein Baum für den Enterhaken. Am Fluss frierst du die Oktoroks mit Eispfeilen ein.
+- Der Geist an der Klippe will jemanden aus seinem Volk sehen. => Zeig dem Geist vor der hohen Wand die Garo-Maske, dann erscheint ein Baum für den Fanghaken. Am Fluss frierst du die Oktoroks mit Eispfeilen ein.
 - Einer der beiden Brüder hat den Fluss verflucht. => Spiel in der Höhle an der Quelle Sharp die Hymne des Sturms vor. Das Wasser fließt wieder, und das Haus mit der Spieluhr spielt.
-- Ein Mädchen lässt niemanden hinein. => Lenk Pamela mit einer Bombe ab oder trag die Stein-Maske, geh in den Keller und spiel ihrem Vater das Lied der Befreiung vor. {gibdo}
+- Ein Mädchen lässt niemanden hinein. => Lenk Pamela mit einer Bombe ab oder trag die Felsmaske, geh in den Keller und spiel ihrem Vater das Lied der Befreiung vor. {gibdo}
 * m15 | Brunnen und Festung | Ikana | | gibdo | elegy
 ? Unten will jeder etwas von dir, oben will der König Licht.
-- Die Mumien reden nur mit ihresgleichen. => Geh mit der Gibdo-Maske in den Brunnen. Jede Mumie will etwas: Zauberbohnen, Quellwasser, Fisch, Käfer, Deku-Nüsse, Bomben, eine große Irrlicht-Seele oder Milch. Nimm mehrere Flaschen mit. {mshield}
+- Die Mumien reden nur mit ihresgleichen. => Geh mit der Gibdo-Maske in den Brunnen. Jede Mumie will etwas: Wundererbsen, Quellwasser, Fisch, Käfer, Deku-Nüsse, Bomben, eine große Irrlicht-Seele oder Milch. Nimm mehrere Flaschen mit. {mshield}
 - Licht macht hier manchen Block zu Luft. => Lenk mit dem Spiegelschild Licht auf den Sonnenblock und betritt die Festung. Auf dem Dach sprengst du mit einem Pulverfass den Boden, danach geht es zum Thron.
-- Der König versteckt sich vor der Sonne. => Igos du Ikana: Schieß Feuerpfeile auf die Vorhänge und blende ihn und seine Diener am Ende mit dem Spiegelschild. Du lernst die Elegie der Leere. {elegy}
+- Der König versteckt sich vor der Sonne. => Igos du Ikana: Schieß Feuerpfeile auf die Vorhänge und blende ihn und seine Diener am Ende mit dem Spiegelschild. Du lernst die Elegie des Herzens. {elegy}
 * m16 | Der Felsenturm | Ikana | | elegy | twinmold
 ? Vier Gestalten, vier Hüllen, ein Turm.
-- Auf jedem Schalter muss jemand stehen bleiben. => Spiel auf den Schaltern die Elegie der Leere, jedes Mal in einer anderen Gestalt. So öffnet sich der Weg nach oben zum Tempel.
+- Auf jedem Schalter muss jemand stehen bleiben. => Spiel auf den Schaltern die Elegie des Herzens, jedes Mal in einer anderen Gestalt. So öffnet sich der Weg nach oben zum Tempel.
 - Im Tempel fehlt dir noch eine Art von Pfeil. => Hol die Lichtpfeile beim Garo-Meister. {lightarrow}
 - Wer nicht weiterkommt, sollte die Sache auf den Kopf stellen. => Geh vor den Eingang und schieß einen Lichtpfeil auf das rote Zeichen über dem Tor. Der Turm dreht sich um. Danach geht es durch den umgedrehten Tempel.
 @1 - Gegen diese zwei bist du zu klein. => Twinmold: Setz die Maske der Titanen auf (Truhe kurz vor dem Kampf) und schlag auf Kopf und Schwanz. {twinmold}
 @2 - Gegen diese zwei bist du zu klein. => Twinmold: Triff den blauen mit Pfeilen, dann bekommst du die Maske der Titanen. Pack den roten und wirf ihn herum. {twinmold}
 * m17 | Der Mond | Unruh-Stadt | | odolwa goht gyorg twinmold | win
 ? Vier Riesen, ein Ruf, letzte Nacht.
-- Du kennst den Ort und die Stunde schon. => Geh am 3. Tag um Mitternacht auf den Uhrturm und spiel oben die Hymne des Ordens. Die vier Riesen halten den Mond auf.
+- Du kennst den Ort und die Stunde schon. => Geh am 3. Tag um Mitternacht auf den Uhrturm und spiel oben den Gesang des Himmels. Die vier Riesen halten den Mond auf.
 - Auf dem Mond wollen Kinder spielen, aber du musst nicht. => Geh zum Kind mit Majoras Maske und sag, dass du bereit bist. Wer den vier anderen Kindern vorher alle Masken gibt, bekommt etwas sehr Starkes.
 - Drei Gestalten, eine nach der anderen. => Majora: Schieß die Maske von hinten ab und schlag zu. Die zweite Gestalt triffst du mit Pfeilen und Schwert, der dritten weichst du mit dem Schild aus. {win}
 
 == neben
-* bomber | Die Bomber und ihr Notizbuch | Unruh-Stadt | bomber jim kinder verstecken ballon notizbuch code | deku | notebook
-? Kinder merken sich Dinge, die Erwachsene übersehen. Manchmal schreiben sie sie sogar auf.
-- Du hast mit ihnen schon einmal gespielt, aber nicht als du selbst. => Sprich als Mensch im Norden der Stadt mit Jim und spiel Verstecken. Zerschieß vorher den Ballon mit Pfeil oder Blase.
-- Fünf Kinder, verteilt auf die ganze Stadt. => Zwei sind im Norden, zwei im Osten (eins auf dem Dach), eins im Westen. Oder du gibst als Mensch einfach den alten Code beim Versteck ein: Auch dann bekommst du das Notizbuch. {notebook}
-+ Bomber-Notizbuch: Es zeigt dir, wer wann Hilfe braucht
-* fee | Die Fee im Norden der Stadt | Unruh-Stadt | große fee feenquelle verirrte fee waschplatz | deku | gfmask
+@1 * bomber | Die Bomber und ihr Notizbuch | Unruh-Stadt | bomber jim kinder verstecken ballon notizbuch code notebook hideout | deku | notebook
+@1 ? Kinder merken sich Dinge, die Erwachsene übersehen. Manchmal schreiben sie sie sogar auf.
+@1 - Du hast mit ihnen schon einmal gespielt, aber nicht als du selbst. => Sprich als Mensch im Norden der Stadt mit Jim und spiel Verstecken. Zerschieß vorher den Ballon mit Pfeil oder Blase.
+@1 - Fünf Kinder, verteilt auf die ganze Stadt. => Zwei sind im Norden, zwei im Osten (eins auf dem Dach), eins im Westen. Oder du gibst als Mensch einfach den alten Code beim Versteck ein, gehst hinein und wieder hinaus: Auch dann bekommst du das Notizbuch. {notebook}
+@1 + Bomber-Notizbuch: Es zeigt dir, wer wann Hilfe braucht
+* fee | Die Fee im Norden der Stadt | Unruh-Stadt | große fee feenquelle verirrte fee waschplatz great fairy mask stray fairy | deku | gfmask
 ? Etwas Kleines, Oranges hat sich verflogen, jeden Zyklus aufs Neue.
 - Diesmal bist du ein Mensch, und das macht einen Unterschied. => Fang die verirrte Fee (tagsüber Waschplatz, nachts Ost-Unruh-Stadt) und bring sie als Mensch in die Feenquelle im Norden. {gfmask}
-+ Maske der Großen Fee (lockt verirrte Feen an)
-* oma | Der Dieb in der Nacht | Unruh-Stadt | sakon dieb alte dame bombenladen bombe räuber überfall | deku | blast
++ Feenmaske (lockt verirrte Feen an)
+* oma | Der Dieb in der Nacht | Unruh-Stadt | sakon dieb alte dame bombenladen bombe räuber überfall blast mask bomb shop old lady | deku | blast
 ? In der ersten Nacht ist im Norden der Stadt jemand mit schwerem Gepäck unterwegs.
 - Sei dabei, wenn die Uhr zwölf schlägt. => Warte in der 1. Nacht ab Mitternacht im Norden von Unruh-Stadt. Sakon klaut der alten Dame die Tasche.
 - Nimm die Klinge, keine Pfeile. => Schlag Sakon mit dem Schwert, bevor er wegläuft, dann lässt er die Tasche fallen. Pfeile bringen die Bomben zum Explodieren. In diesem Zyklus klappt Anju und Kafei dann nicht mehr. {blast}
 + Bomben-Maske, und der Bombenladen verkauft eine größere Tasche
-* guru | Der traurige Musikant | Unruh-Stadt | guru-guru guru drehorgel musikant waschplatz bremer | deku | @w38.6|@w72.6|bremen
+* guru | Der traurige Musikant | Unruh-Stadt | guru-guru guru drehorgel musikant waschplatz bremer bremen mask laundry pool | deku | @w38.6|@w72.6|bremen
 ? Nachts, wenn die Wäsche hängt, spielt jemand ganz allein.
 - Er will nur, dass ihm einer zuhört. => Geh in der 1. oder 2. Nacht zum Waschplatz im Süden von Unruh-Stadt und hör Guru-Guru bis zum Ende zu. {bremen}
 + Bremer Maske (Tiere laufen dir nach)
-* kueken | Küken, die nie groß werden | Romani-Ranch | grog hühner küken hühnerstall hasenohren cucco | bremen | bunny
+* kueken | Küken, die nie groß werden | Romani-Ranch | grog hühner küken hühnerstall hasenohren cucco bunny hood cucco shack | bremen | bunny
 ? Hinter der Ranch macht sich ein Mann Sorgen, dass seine Kleinen das Erwachsenwerden nicht mehr erleben.
 - Tiere laufen gern hinter Musik her. => Geh in den Hühnerstall hinten auf der Romani-Ranch zu Grog. Am 1. und 2. Tag brauchst du für den Weg dorthin ein Pulverfass.
 - Sammle sie alle in einer Reihe. => Setz die Bremer Maske auf, halte die Taste und marschier an allen zehn Küken vorbei, bis alle mitlaufen und groß werden. {bunny}
@@ -115,33 +115,33 @@
 - Er tanzt nur zwischen Mitternacht und Morgen. => Kletter zwischen Mitternacht und 6 Uhr auf den großen pilzförmigen Felsen im Norden der Ebene von Termina.
 - Er ist längst tot und findet keine Ruhe. => Spiel Kamaro das Lied der Befreiung vor. {kamaro}
 + Kamaros Maske
-* rosa | Die Schwestern ohne Tanz | Unruh-Stadt | rosa schwestern zwillinge tänzerinnen tanz west | kamaro | @w75.7|@w77.2|@w70.7
+* rosa | Die Schwestern ohne Tanz | Unruh-Stadt | rosa schwestern zwillinge tänzerinnen tanz west rosa sisters kamaro | kamaro | @w75.7|@w77.2|@w70.7
 ? Zwei, die sich gleichen, finden abends vor den Läden nicht in den Takt.
 - Du kennst jemanden, der tanzen konnte. => Geh in der 1. oder 2. Nacht (18 bis 6 Uhr) nach West-Unruh-Stadt.
 - Zeig es ihnen, statt zu reden. => Setz Kamaros Maske auf und tanz direkt vor den Rosa-Schwestern. {@w75.7|@w77.2|@w70.7}
 + Herzteil
-* aliens | Sie kommen in der Nacht | Romani-Ranch | romani aliens kühe scheune sie ufo milch flasche | epona | @w22.1
+* aliens | Sie kommen in der Nacht | Romani-Ranch | romani aliens kühe scheune sie ufo milch flasche alien them bottle | epona | @w22.1
 ? Ein Mädchen übt mit dem Bogen für einen Besuch, an den sonst niemand glaubt.
 - Sag ihr am ersten Tag zu. => Komm am 1. Tag auf die Ranch (Felsen mit dem Pulverfass sprengen), mach Romanis Übung mit und versprich ihr Hilfe.
 - Sei pünktlich, und nicht zu langsam. => Komm vor 2:30 Uhr in der 1. Nacht zur Scheune. Hilfreich sind die Hasenohren oder Epona, viele Pfeile und die verkehrte Hymne der Zeit (langsamere Zeit).
-- Der Hund weiß, wer am nächsten ist. => Schieß bis 5:15 Uhr alle Aliens ab, bevor eins die Scheune erreicht. Nur solange du zielst, stehen sie im Bild; auf der Karte siehst du sie als Punkte. {@w22.1}
+- Der Hund weiß, wer am nächsten ist. => Schieß bis 5:15 Uhr alle Aliens ab, bevor eins die Scheune erreicht. Auf der Karte siehst du sie als Punkte. {@w22.1}
 + Flasche mit Milch
-* cremia | Die Milch muss in die Stadt | Romani-Ranch | cremia kutsche milch wagen banditen gorman romani maske | @w22.1 | romani
+* cremia | Die Milch muss in die Stadt | Romani-Ranch | cremia kutsche milch wagen banditen gorman romani maske romani mask milk | @w22.1 | romani
 ? Wer in der ersten Nacht geholfen hat, wird am zweiten Abend noch einmal gebraucht.
 - Die große Schwester fährt nicht gern allein. => Rette in der 1. Nacht die Kühe und sei am 2. Tag um 18 Uhr bei Cremia auf der Ranch. Fahr mit.
 - Schau nach hinten. => Schieß mit Pfeilen auf die maskierten Reiter, bis der Wagen durch ist. Mindestens ein Krug muss ganz bleiben. {romani}
 + Romanis Maske: Eintritt in die Milchbar
-* gorman | Tränen in der Milchbar | Unruh-Stadt | gorman toto milchbar latte zirkus band probe konzert | romani goron zora | circus
+* gorman | Tränen in der Milchbar | Unruh-Stadt | gorman toto milchbar latte zirkus band probe konzert circus leader troupe zirkus latte | romani goron zora | circus
 ? Einem Mann, der sonst nur schimpft, fehlt an der Theke ein altes Lied.
 - Du brauchst Einlass und alle deine Gestalten. => Geh in der 1. oder 2. Nacht zwischen 22 und 5 Uhr mit Romanis Maske in die Milchbar im Osten der Stadt.
 - Vier Musiker, ein Musiker. => Sprich mit Toto und spiel auf den vier Lichtflecken nacheinander als Mensch, Deku, Gorone und Zora die gezeigten Noten. {circus}
-+ Zirkus-Maske
++ Maske des Zirkusdirektors
 @2 * mystery | Die seltsame Milch | Unruh-Stadt | gorman brüder milch mysteriös flasche milchbar bestellung | circus | bottle:7
 @2 ? Mit verweintem Gesicht verkauft dir jemand an der Milchstraße etwas, das er sonst nicht herausgibt.
-@2 - Die Brüder an der Rennbahn halten dich für einen anderen. => Sprich mit der Zirkus-Maske die Gorman-Brüder an und kauf ihre besondere Milch.
-@2 - Sie wird schnell schlecht, und in der Stadt wartet jemand mit Durst. => Bring sie in einem Zug zu Gorman in die Milchbar, ohne Hymne des Fluges und bevor sie verdirbt. {bottle:7}
+@2 - Die Brüder an der Rennbahn halten dich für einen anderen. => Sprich mit der Maske des Zirkusdirektors die Gorman-Brüder an und kauf ihre besondere Milch.
+@2 - Sie wird schnell schlecht, und in der Stadt wartet jemand mit Durst. => Bring sie in einem Zug zu Gorman in die Milchbar, ohne das Lied der Schwingen und bevor sie verdirbt. {bottle:7}
 @2 + Flasche
-* anju | Anju und Kafei | Unruh-Stadt | anju kafei liebe hochzeit gasthaus madame aroma sakon pendel sonnenmaske brief schlüssel verschwunden sohn | garo hookshot | couple|@w51.6|@w72.2
+* anju | Anju und Kafei | Unruh-Stadt | anju kafei liebe hochzeit gasthaus madame aroma sakon pendel sonnenmaske brief schlüssel verschwunden sohn couple mask couples stock pot inn pendant keaton | garo hookshot | couple|@w51.6|@w72.2
 ? Eine Wirtin wartet auf Post, und eine reiche Dame vermisst ihren Sohn. Beide meinen denselben.
 - Fang bei der Mutter an. => Geh am 1. Tag ab 10 Uhr ins Rathaus im Osten der Stadt (rechte Tür) zu Madame Aroma. Sie gibt dir Kafeis Maske. Nimm dir für alles drei ganze Tage Zeit, und lass in diesem Zyklus den Dieb in der 1. Nacht laufen. {kafei}
 @1 - Im Gasthaus wartet zufällig ein Zimmer auf dich. => Sprich am 1. Tag zwischen 13:45 und 16 Uhr als Mensch mit Anju im Gasthaus und sag, dass du reserviert hast. Du bekommst den Zimmerschlüssel. {@w75.4}
@@ -151,16 +151,16 @@
 - Folge der Post bis zur Wäsche. => Warte am 2. Tag ab etwa 15 Uhr am Waschplatz. Wenn der Junge mit der Fuchs-Maske die Tür öffnet und den Brief holt, geh hinein und sprich mit ihm. Du bekommst das Pendel der Erinnerung. {@w50.7}
 - Sie muss wissen, dass er kommt. => Bring Anju das Pendel noch am 2. Tag bis abends oder am 3. Tag bis Mittag. Sie verspricht, im Gasthaus zu warten.
 - Im Versteck ist jetzt ein anderer. => Geh am 3. Tag zwischen 13 und 22 Uhr wieder ins Versteck am Waschplatz. Der Ladenbesitzer gibt dir die Fuchs-Maske und den Eilbrief an Mama. {keaton}
-- Der Dieb hat ein Versteck im Osten. => Sei am 3. Tag um 18 Uhr im Tal von Ikana bei der großen Steintür (östlich vom Fluss). Versteck dich beim Stein neben Kafei. Wenn Sakon hineingeht, lauf hinterher.
+- Der Dieb hat ein Versteck im Osten. => Sei am 3. Tag um 18 Uhr im Ikana-Canyon bei der großen Steintür (östlich vom Fluss). Versteck dich beim Stein neben Kafei. Wenn Sakon hineingeht, lauf hinterher.
 - Ihr müsst zu zweit arbeiten. => Im Versteck wechselst du dich mit Kafei ab: Er schiebt Blöcke auf die blauen Schalter (Rot macht das Band schneller, Gelb langsamer), du besiegst die Gegner. Holt die Sonnenmaske, bevor sie hinten ankommt.
 - Der Rest ist Warten. => Flieg sofort zurück in die Stadt und warte im Gasthaus oben bei Anju, bis Kafei gegen 4:30 Uhr kommt. Sprich danach mit beiden. {@w51.6}
 + Maske der Liebenden, dazu unterwegs mehrere Masken und Herzteile
-* postbote | Der Postbote will weg | Unruh-Stadt | postbote mütze eilbrief post mama briefträger | keaton | postman
+* postbote | Der Postbote will weg | Unruh-Stadt | postbote mütze eilbrief post mama briefträger postman hat | keaton | postman
 ? Einer hält sich bis zuletzt an seinen Zeitplan, obwohl er am liebsten rennen würde.
 - Du brauchst einen ganz besonderen Brief aus dem Versteck am Waschplatz. => Spiel die Quest um Anju und Kafei bis zum 3. Tag und hol dir den Eilbrief an Mama.
 - Bring ihn dem, der ihn austragen darf, nicht der Empfängerin. => Gib den Eilbrief am 3. Tag nach 18 Uhr dem Postboten in der Post. Folge ihm zur Milchbar und sprich ihn danach draußen an. {postman}
 + Postboten-Mütze
-* aroma | Post für Mama | Unruh-Stadt | madame aroma eilbrief chateau milch flasche milchbar mama | keaton romani | @w57.2|@w57.3
+* aroma | Post für Mama | Unruh-Stadt | madame aroma eilbrief chateau milch flasche milchbar mama madame aroma chateau | keaton romani | @w57.2|@w57.3
 ? Am letzten Abend sitzt eine Mutter an einem Tresen und wartet auf Nachricht.
 - Derselbe Brief, ein anderer Weg. => Hol dir den Eilbrief an Mama (3. Tag, Versteck am Waschplatz). In einem Zyklus geht nur eins: Postbote oder Madame Aroma.
 - Die Tür öffnet sich nur Mitgliedern. => Bring den Brief in der 3. Nacht mit Romanis Maske selbst zu Madame Aroma in die Milchbar. {@w57.2|@w57.3}
@@ -171,49 +171,49 @@
 + Herzteil
 * zehn | Genau zehn Sekunden | Unruh-Stadt | postbote zählen post sekunden zeit training | bunny | @w77.0|@w71.3
 ? Ein sehr pünktlicher Mann trainiert mit geschlossenen Augen.
-- Nachmittags in der Post. => Geh am 1. Tag zwischen 15 Uhr und Mitternacht in die Post in West-Unruh-Stadt und nimm für 2 Rubine teil.
+- Nachmittags in der Post. => Geh am 1. Tag ab 15 Uhr oder am 2. Tag ab 17 Uhr, jeweils bis Mitternacht, in die Post in West-Unruh-Stadt und nimm für 2 Rubine teil.
 - Mit den richtigen Ohren ist es leicht. => Trag die Hasenohren, dann bleibt die Uhr sichtbar. Drück bei genau 10 Sekunden. {@w77.0|@w71.3}
 + Herzteil
-* rathaus | Der Streit im Rathaus | Unruh-Stadt | bürgermeister dotour rathaus streit zimmerleute wachen mutoh | couple | @w60.4|@w70.6
+* rathaus | Der Streit im Rathaus | Unruh-Stadt | bürgermeister dotour rathaus streit zimmerleute wachen mutoh mayor couple | couple | @w60.4|@w70.6
 ? Bleiben oder fliehen? Zwei Seiten brüllen, und einer in der Mitte schwitzt.
 - Etwas erinnert ihn an seine Frau. => Geh mit der Maske der Liebenden am 1. oder 2. Tag zwischen 10 und 20 Uhr ins Rathaus (linke Tür).
 - Zeig dich ihnen. => Trag die Maske der Liebenden beim Bürgermeister, bis der Streit endet. {@w60.4|@w70.6}
 + Herzteil
-* grossmutter | Großmutters Geschichten | Unruh-Stadt | großmutter oma gasthaus geschichte anju lesen einschlafen maske der nacht | allnight | @w50.1 @w50.2|@w71.1 @w71.2
+* grossmutter | Großmutters Geschichten | Unruh-Stadt | großmutter oma gasthaus geschichte anju lesen einschlafen maske der nacht grandma all night mask | allnight | @w50.1 @w50.2|@w71.1 @w71.2
 ? Zwei lange Geschichten, bei denen bisher jeder eingeschlafen ist.
 - Du brauchst eine Maske, die wach hält. => Hol dir die Maske der Nacht (3. Nacht im Kuriositätenladen, 500 Rubine) und geh damit am 1. oder 2. Tag zu Anjus Großmutter im Gasthaus. {allnight}
 - Hör gut zu, sie fragt danach. => Zur Geschichte vom Karneval antwortest du, dass man am Vorabend des Karnevals zusammenkommt. Bei den vier Riesen sagst du ehrlich „Weiß nicht“. Die zweite Geschichte dauert bis zum nächsten Morgen. {@w50.1 @w50.2|@w71.1 @w71.2}
 + 2 Herzteile
-* nacht | Die Maske, die nicht schläft | Unruh-Stadt | maske der nacht kuriositätenladen 500 geldbörse | wallet:2 | allnight
+* nacht | Die Maske, die nicht schläft | Unruh-Stadt | maske der nacht kuriositätenladen 500 geldbörse all night mask curiosity shop | wallet:2 | allnight
 ? In der letzten Nacht liegt im Hinterzimmer der Stadt manchmal etwas aus, das es sonst nicht gibt.
 - Das klappt nur, wenn der Dieb leer ausging. => Rette in der 1. Nacht um Mitternacht die alte Dame vor Sakon.
-- Dafür brauchst du die größte Geldbörse. => Die Riesige Geldbörse bekommst du im Skulltula-Haus am Ozean, wenn du es am 1. Tag schaffst. {wallet:2}
+- Dafür brauchst du die größte Geldbörse. => Die Riesenbörse bekommst du im Skulltula-Haus am Ozean, wenn du es am 1. Tag schaffst. {wallet:2}
 - Komm spät und mit vollem Beutel. => Kauf die Maske in der 3. Nacht ab 22 Uhr im Kuriositätenladen in West-Unruh-Stadt für 500 Rubine. {allnight}
 + Maske der Nacht
-* klo | Die Hand im stillen Örtchen | Unruh-Stadt | toilette klo hand papier gasthaus mitternacht | | @w90.7|@w71.0
+* klo | Die Hand im stillen Örtchen | Unruh-Stadt | toilette klo hand papier gasthaus mitternacht toilet paper | | @w90.7|@w71.0
 ? Nach Mitternacht bittet im Gasthaus jemand flehentlich um etwas sehr Alltägliches.
 - Du musst nachts hineinkommen. => Mit dem Zimmerschlüssel kommst du durch die Tür, als Deku kommst du über den Balkon hinein. Geh zwischen Mitternacht und 6 Uhr zur Toilette im Erdgeschoss.
 - Papier ist Papier. => Gib der Hand eine Besitzurkunde oder einen Brief. {@w90.7|@w71.0}
 + Herzteil
-* urkunden | Vier Urkunden, vier Händler | Unruh-Stadt | deku händler urkunde besitz mondträne tauschen blume stadt sumpf berg ozean | | @w62.5
+* urkunden | Vier Urkunden, vier Händler | Unruh-Stadt | deku händler urkunde besitz mondträne tauschen blume stadt sumpf berg ozean title deed moon tear | | @w62.5
 ? Ein Händler vor dem Uhrturm würde seinen Platz hergeben. Und er ist nicht der einzige.
 - Er träumt von etwas, das vom Himmel fällt. => Schau durch das Teleskop der Sternwarte auf den Mond, nimm draußen die Mondträne und gib sie dem Händler im Süden von Unruh-Stadt. {@w17.7}
-- Der nächste sitzt, wo Boote fahren. => Gib dem Deku-Händler beim Haus der Bootsfahrten im Sumpf die Urkunde der Stadt, und zwar als Deku. {@w61.4}
-- Danach wird es kalt. => Tausch als Deku im Goronendorf die Sumpf-Urkunde ein. {@w61.7}
+- Der nächste sitzt, wo Boote fahren. => Gib dem Deku-Händler beim Sumpf-Infocenter die Urkunde der Stadt, und zwar als Deku. {@w61.4}
+- Danach wird es kalt. => Tausch als Deku im Goronen-Dorf die Sumpf-Urkunde ein. {@w61.7}
 - Dann wird es musikalisch. => Tausch als Gorone in Lulus Zimmer in der Zora-Halle die Berg-Urkunde ein. {@w62.2}
-- Der letzte sitzt im trockenen Osten. => Gib als Zora dem Händler im Tal von Ikana (nahe Sakons Versteck) die Meer-Urkunde. Bei jedem Händler kommst du mit seiner Blume an ein Herzteil. Alles muss in einem Zyklus klappen. {@w62.5}
+- Der letzte sitzt im trockenen Osten. => Gib als Zora dem Händler im Ikana-Canyon (nahe Sakons Versteck) die Meer-Urkunde. Bei jedem Händler kommst du mit seiner Blume an ein Herzteil. Alles muss in einem Zyklus klappen. {@w62.5}
 + 5 Herzteile und 200 Rubine
-* wanderer | Der umgezogene Händler | Ebene von Termina | deku händler höhle teleskop sternwarte grotte | @w17.7 | @w53.1
+* wanderer | Der umgezogene Händler | Ebene von Termina | deku händler höhle teleskop sternwarte grotte business scrub | @w17.7 | @w53.1
 ? Wer seinen Platz verkauft hat, muss irgendwo hin. Von oben sieht man, wohin.
 - Schau noch einmal durchs Fernrohr. => Gib dem Händler in der Stadt die Mondträne und such ihn danach mit dem Teleskop der Sternwarte. Er fliegt zu einem Loch in der Ebene, östlich der Sternwarte.
 - Nimm nicht das erste Angebot. => Geh in das Loch und kauf ihm das Herzteil ab. Lehn 150 Rubine ab, dann verlangt er nur noch 100. {@w53.1}
 + Herzteil
 * keaton | Das Rätsel des Fuchses | Unruh-Stadt | fuchs keaton quiz gebüsch fragen gras | keaton | @w79.7
 ? Manche Grasbüschel stehen verdächtig ordentlich beieinander.
-- Du musst aussehen wie er. => Setz die Fuchs-Maske auf und schlag die Büschel, die im Kreis stehen und weglaufen: im Norden von Unruh-Stadt, auf der Milchstraße oder im Bergdorf im Frühling.
+- Du musst aussehen wie er. => Setz die Fuchs-Maske auf und schlag die Büschel, die im Kreis stehen und weglaufen: im Norden von Unruh-Stadt, auf der Milchstraße oder in der Bergsiedlung im Frühling.
 - Fünf Fragen über Termina und seine Leute. => Beantworte dem Fuchs alle fünf Fragen richtig. Du darfst es beliebig oft versuchen. {@w79.7}
 + Herzteil
-* bank | Fleißig sparen | Unruh-Stadt | bank geld sparen rubine einzahlen bankier geldbörse | | @w59.3|@w60.0
+* bank | Fleißig sparen | Unruh-Stadt | bank geld sparen rubine einzahlen bankier geldbörse wallet | | @w59.3|@w60.0
 ? Ein Mann mit einem Stempel belohnt Geduld.
 - Dein Geld ist dort sicherer als in deiner Tasche. => Zahl vor jeder Hymne der Zeit alles bei der Bank in West-Unruh-Stadt ein. Ab 200 Rubinen bekommst du die Große Geldbörse. {@w10.3|@w59.6|wallet}
 @1 - Es gibt noch eine Belohnung für echte Sparer. => Spar insgesamt 5000 Rubine an. Viel bringt der Vogel Takkuri in der Ebene bei der Milchstraße: Er lässt 200 Rubine fallen. {@w59.3|@w60.0}
@@ -224,22 +224,22 @@
 - Als Deku kommst du hin. => Flieg als Deku mit der Blume neben der Feenquelle hinter den Zaun und spring in das Loch.
 - Dreimal hinkommen. => Gewinn das Spiel an allen drei Tagen im selben Zyklus. {@w14.7}
 + Herzteil
-* honig | Verliebte Schausteller | Unruh-Stadt | honig liebling honey darling bomben spiel ost paar | bow bombs | @w22.7
+* honig | Verliebte Schausteller | Unruh-Stadt | honig liebling honey darling bomben spiel ost paar honey | bow bombs | @w22.7
 ? Ein Paar hat nur Augen füreinander und jeden Tag ein anderes Spiel.
 - Bring Pfeile und Bomben mit. => Geh in Ost-Unruh-Stadt in die Bude von Honey und Darling. Jeden Tag läuft ein anderes Spiel: Krabbelminen, Bombenkörbe, Zielschießen.
 - Einmal reicht nicht. => Gewinn an allen drei Tagen eines Zyklus. {@w22.7}
 + Herzteil
-* truhenspiel | Das Truhen-Labyrinth | Unruh-Stadt | truhe laden schatz labyrinth gorone ost | goron | @s23.1
+* truhenspiel | Das Truhen-Labyrinth | Unruh-Stadt | truhe laden schatz labyrinth gorone ost treasure chest shop | goron | @s23.1
 ? Der Preis hängt davon ab, wer spielt.
 - Versuch es mit mehr Gewicht. => Spiel im Schatztruhen-Laden in Ost-Unruh-Stadt als Gorone (30 Rubine).
 - Lauf, bevor sich die Wände heben. => Erreiche die Truhe in der Zeit. Wenn der Weg versperrt ist, versuch es einfach noch einmal. {@s23.1}
 + Herzteil
-* schiess1 | Schießbude in der Stadt | Unruh-Stadt | schießbude oktorok köcher pfeile ost | bow | @w32.2
+* schiess1 | Schießbude in der Stadt | Unruh-Stadt | schießbude oktorok köcher pfeile ost shooting gallery quiver | bow | @w32.2
 ? Rot ist gut, Blau ist schlecht, und fünfzig ist perfekt.
 - Die roten zählen. => Triff in der Schießbude in Ost-Unruh-Stadt 40 rote Oktoroks und lass die blauen in Ruhe. Du bekommst einen größeren Köcher. {@w59.5}
 - Es geht noch besser. => Triff alle 50. {@w32.2}
 + Köcher und Herzteil
-* schwert | Die Schwertschule | Unruh-Stadt | schwert schule meister training holz pfosten | sword | @w63.5
+* schwert | Die Schwertschule | Unruh-Stadt | schwert schule meister training holz pfosten swordsman school | sword | @w63.5
 ? Ein großer Meister wirkt nur so lange mutig, bis der Mond kommt.
 - Lass den Anfänger-Kurs aus. => Wähl in der Schwertschule in West-Unruh-Stadt den Meister-Kurs (10 Rubine).
 - Nur ein Schlag gibt volle Punkte. => Triff jeden Pfosten mit einem Sprungangriff: anvisieren und zuschlagen. Du brauchst 30 Punkte. {@w63.5}
@@ -248,145 +248,145 @@
 ? Im Norden der Stadt hängt etwas, das kein Obst ist.
 - Schau nach oben. => Kletter im Norden von Unruh-Stadt über die Blöcke neben der Rutsche auf den Baum. {@k110.10}
 + Herzteil
-* koume | Koumes Schießstand | Sümpfe des Vergessens | koume boot sumpf schießen ziele hexe | odolwa | @w26.6
+* koume | Koumes Schießstand | Sümpfe des Vergessens | koume boot sumpf schießen ziele hexe boat archery bootsfahrt | odolwa | @w26.6
 ? Wenn das Wasser wieder klar ist, macht das Bootfahren auch der Hexe Spaß.
-- Hilf ihr nach dem Tempel. => Besieg Odolwa und geh in diesem Zyklus zum Haus der Bootsfahrten. Koume muss dafür gerettet sein.
+- Hilf ihr nach dem Tempel. => Besieg Odolwa und geh in diesem Zyklus zum Sumpf-Infocenter. Koume muss dafür gerettet sein.
 - Triff die Scheiben, nicht die Fahrerin. => Triff mindestens 20 Ziele. {@w26.6}
 @1 + Herzteil
 @2 + Flasche
-* foto | Der Fotowettbewerb | Sümpfe des Vergessens | foto fotobox bild tourist wettbewerb tingle | pictobox | @w87.2
+* foto | Der Fotowettbewerb | Sümpfe des Vergessens | foto fotobox bild tourist wettbewerb tingle pictograph | pictobox | @w87.2
 ? Ein stolzer Vater sammelt Bilder aus dem Sumpf.
-- Dafür brauchst du die Fotobox. => Rette Koume, dann bekommst du beim Haus der Bootsfahrten die Fotobox. {pictobox}
-- Je verrückter das Motiv, desto besser. => Zeig dem Mann im Haus der Bootsfahrten ein Foto vom Deku-König, von Tingle oder einem großen Oktorok, bevor der Sumpf gereinigt ist. {@w87.2}
+- Dafür brauchst du die Fotobox. => Rette Koume, dann bekommst du beim Sumpf-Infocenter die Fotobox. {pictobox}
+- Je verrückter das Motiv, desto besser. => Zeig dem Mann im Sumpf-Infocenter ein Foto vom Deku-König, von Tingle oder einem großen Oktorok, bevor der Sumpf gereinigt ist. {@w87.2}
 + Herzteil
-* butler | Das Rennen mit dem Butler | Sümpfe des Vergessens | butler deku rennen prinzessin palast düfte pilze | odolwa | scents
+* butler | Das Rennen mit dem Butler | Sümpfe des Vergessens | butler deku rennen prinzessin palast düfte pilze mask of scents | odolwa | scents
 ? Wer eine verlorene Tochter heimbringt, darf einem alten Diener hinterherlaufen.
 - Sie sitzt noch im Tempel. => Hol nach Odolwa die Deku-Prinzessin mit einer leeren Flasche ab und bring sie zum König in den Deku-Palast.
 - Bleib ihm auf den Fersen. => Folge dem Butler im Schrein neben dem Palast bis zum Ende. Die Hasenohren helfen. {scents}
 + Maske der Düfte
-* pilze | Der Duft im Wald | Sümpfe des Vergessens | pilz düfte kotake hexenladen blaues elixier trank | scents |
+* pilze | Der Duft im Wald | Sümpfe des Vergessens | pilz düfte kotake hexenladen blaues elixier trank blue potion mushroom | scents |
 ? Mit der richtigen Nase wächst im Sumpf mehr, als man sieht.
 - Setz die neue Nase auf. => Trag die Maske der Düfte im Sumpf oder im Mysteriösen Wald und fang einen Pilz in einer Flasche.
 - Seine Köchin wohnt in der Nähe. => Bring ihn Kotake im Hexenladen. Sie braut dir ein blaues Elixier umsonst.
 + Blaues Elixier
-* schiess2 | Schießbude im Sumpf | Sümpfe des Vergessens | schießbude sumpf deku wölfe pfeile köcher | bow | @w32.1
+* schiess2 | Schießbude im Sumpf | Sümpfe des Vergessens | schießbude sumpf deku wölfe pfeile köcher shooting gallery | bow | @w32.1
 ? Am Weg in den Sumpf tauchen die Ziele immer in derselben Reihenfolge auf.
 - Merk dir, wo sie auftauchen. => Schaff in der Schießbude am Weg zum Sumpf eine hohe Punktzahl, dann wird dein Köcher größer. {@w59.4}
 - Es fehlt nur noch wenig. => Triff alles, auch die Wölfe am Ende, und schieß schnell für den Zeitbonus. {@w32.1}
 + Köcher und Herzteil
-* spinne1 | Das Haus im Sumpf | Sümpfe des Vergessens | skulltula spinne haus sumpf marken wahrheit gold | sonata | truth|swampskull:30
+* spinne1 | Das Haus im Sumpf | Sümpfe des Vergessens | skulltula spinne haus sumpf marken wahrheit gold mask of truth swamp spider house | sonata | truth|swampskull:30
 ? In einem alten Haus im Sumpf sitzt jemand in einer Haut, die ihm nicht gehört.
-- Er sucht 30 von der goldenen Sorte. => Das Skulltula-Haus steht ganz links hinten im Sumpf, vom Haus der Bootsfahrten aus gesehen. Sammle 30 goldene Skulltulas in einem Zyklus.
-- Horch, sie kratzen. => Zerschlag Krüge und Kisten, roll gegen Bäume und Wände, schieß Wespennester ab, gieß Käfer in weiche Erde und pflanz eine Zauberbohne für den hinteren Raum. {truth|swampskull:30}
+- Er sucht 30 von der goldenen Sorte. => Das Skulltula-Haus steht ganz links hinten im Sumpf, vom Sumpf-Infocenter aus gesehen. Sammle 30 goldene Skulltulas in einem Zyklus.
+- Horch, sie kratzen. => Zerschlag Krüge und Kisten, roll gegen Bäume und Wände, schieß Wespennester ab, gieß Käfer in weiche Erde und pflanz eine Wundererbse für den hinteren Raum. {truth|swampskull:30}
 + Maske der Wahrheit
-* spinne2 | Das Haus am Meer | Schädelküste | skulltula spinne haus ozean küste marken geldbörse riesige kapitän | hookshot | wallet:2|oceanskull:30
+* spinne2 | Das Haus am Meer | Schädelküste | skulltula spinne haus ozean küste marken geldbörse riesige kapitän wallet ocean spider house | hookshot | wallet:2|oceanskull:30
 ? Ein Mann sucht einen sicheren Keller für das Ende der Welt. Je früher er ihn bekommt, desto mehr zahlt er.
-- Mach das gleich am ersten Tag. => Das Haus liegt unter der Schädelküste, spreng die rissige Wand. Du brauchst Enterhaken, Bomben, Pfeile und die Goronen-Maske.
+- Mach das gleich am ersten Tag. => Das Haus liegt unter der Schädelküste, spreng die rissige Wand. Du brauchst Fanghaken, Bomben, Pfeile und die Goronen-Haut.
 - 30 Stück, viele oben und hinter Bildern. => Sieh hinter die Gemälde, zieh die Bücherregale vor, ramm als Gorone Tisch und Krüge und verbrenn die Netze. Geh noch am 1. Tag zum Eingang zurück und sprich mit dem Mann. {wallet:2}
-+ Riesige Geldbörse (nur am 1. Tag)
-* masken | Vier Masken an der Wand | Schädelküste | stalkinder farben masken kamin skulltula haus kapitän hauptmann | captain hookshot |
++ Riesenbörse (nur am 1. Tag)
+* masken | Vier Masken an der Wand | Schädelküste | stalkinder farben masken kamin skulltula haus kapitän hauptmann captain hat hauptmanns-maske | captain hookshot |
 ? Kleine Soldaten bewachen in einem Haus voller Netze ein Rätsel aus Farben.
-- Sie reden nur mit ihrem Hauptmann. => Sprich im Skulltula-Haus an der Schädelküste mit der Hauptmanns-Maske mit den vier Stalkindern. Jedes nennt dir eine Stelle in der Farbfolge.
+- Sie reden nur mit ihrem Hauptmann. => Sprich im Skulltula-Haus an der Schädelküste mit dem Helm des Hauptmanns mit den vier Stalkindern. Jedes nennt dir eine Stelle in der Farbfolge.
 - Pfeile auf die Wand im Kaminzimmer. => Triff die farbigen Masken in der genannten Reihenfolge, dann öffnet sich der Kamin.
 + Herzteil
-* biber | Die Biber-Brüder | Schädelküste | biber rennen ringe wasserfall flasche | zora hookshot | @w25.0
+* biber | Die Biber-Brüder | Schädelküste | biber rennen ringe wasserfall flasche beaver | zora hookshot | @w25.0
 ? Über einem Wasserfall wohnen zwei Brüder, die sich für unschlagbar halten.
-- Kletter dahin, wo das Wasser herkommt. => Zieh dich am Zora-Kap mit dem Enterhaken über die Palmen nach oben und sprich als Zora mit den Bibern.
+- Kletter dahin, wo das Wasser herkommt. => Zieh dich am Kap Zora mit dem Fanghaken über die Palmen nach oben und sprich als Zora mit den Bibern.
 - Erst der kleine, dann der große. => Schwimm bei beiden in der Zeit durch alle Ringe. Dafür gibt es eine Flasche. {@w23.7|@w93.0}
 - Noch einmal, bitte. => Schlag beide ein zweites Mal. {@w25.0}
 + Flasche und Herzteil
 * jam | Japas’ Lied | Schädelküste | japas evan tijo zora halle band melodie tagebuch jam session | zora hookshot | @w39.5
 ? Zwei Musiker haben ein Stück angefangen, das ihr Chef nicht hören will.
-- Der Trommler führt Tagebuch. => Zieh dich in Tijos Zimmer als Mensch mit dem Enterhaken nach oben und lies die Noten im Tagebuch. Spiel sie als Zora mit Japas in seinem Zimmer.
+- Der Trommler führt Tagebuch. => Zieh dich in Tijos Zimmer als Mensch mit dem Fanghaken nach oben und lies die Noten im Tagebuch. Spiel sie als Zora mit Japas in seinem Zimmer.
 - Der Chef hört nicht auf Bandkollegen. => Spiel Evan die ganze Melodie vor, aber nicht als Zora. {@w39.5}
 + Herzteil
-* fischlabor | Zwei Fische im Glas | Schädelküste | labor professor fisch aquarium füttern | bottle | @w56.1
+* fischlabor | Zwei Fische im Glas | Schädelküste | labor professor fisch aquarium füttern marine lab | bottle | @w56.1
 ? In einem kleinen Becken wird einer satt, und der andere ist nicht mehr da.
 - Hunger haben sie beide. => Fang Fische mit einer Flasche und wirf sie im Meereslabor in das kleine Becken.
 - Hör nicht zu früh auf. => Füttere drei bis vier Fische, bis der eine den anderen frisst. {@w56.1}
 + Herzteil
-* seepferd | Zwei Seepferdchen | Schädelküste | seepferdchen fischer pirat foto zackenfelsen schlange | zora pictobox | @w32.0
+* seepferd | Zwei Seepferdchen | Schädelküste | seepferdchen fischer pirat foto zackenfelsen schlange seahorse pinnacle rock | zora pictobox | @w32.0
 ? Ein kleines Tier im Glas denkt an jemanden im trüben Wasser.
 - Sein Besitzer schwärmt für Piratinnen. => Tausch beim Fischer an der Küste ein Foto einer Piratin gegen das Seepferdchen und lass es am Zackenfelsen frei.
 - Mach dort unten gründlich sauber. => Besieg alle Seeschlangen am Zackenfelsen. Dann finden sich die beiden. {@w32.0}
 + Herzteil
-* fischer | Der springende Fischer | Schädelküste | fischer insel springen fackel plattform spiel | gyorg hookshot | @w82.4
+* fischer | Der springende Fischer | Schädelküste | fischer insel springen fackel plattform spiel fisherman | gyorg hookshot | @w82.4
 ? Wenn das Meer wieder ruhig ist, hat ein Mann auf einer kleinen Insel Lust auf Hüpfspiele.
-- Erst muss das Meer geheilt sein. => Besieg Gyorg und zieh dich in diesem Zyklus mit dem Enterhaken auf die Insel mitten in der Schädelbucht.
+- Erst muss das Meer geheilt sein. => Besieg Gyorg und zieh dich in diesem Zyklus mit dem Fanghaken auf die Insel mitten in der Schädelbucht.
 - Immer dahin, wo es brennt. => Spring als Mensch auf die Plattform mit der Fackel und sammle 20 Punkte. {@w82.4}
 + Herzteil
 * foto2 | Ein Bild der Sängerin | Schädelküste | lulu foto zora halle fan bild | pictobox zora |
 ? Vor einer Tür in der Zora-Halle steht jemand, der sich nicht hineintraut.
 - Ein Bild würde ihn glücklich machen. => Mach ein gutes Foto von Lulu und gib es dem Zora vor den Zimmern in der Zora-Halle.
 + Rubine und Zutritt für ihn
-* riss | Schätze am Zora-Kap | Schädelküste | wasserfall zora kap like-like becken herzteil | zora | @k56.7
+* riss | Schätze am Kap Zora | Schädelküste | wasserfall zora kap like-like becken herzteil | zora | @k56.7
 ? Unter einem Wasserfall hat jemand mit großem Maul etwas verschluckt.
-- Tauch dort, wo es rauscht. => Sink als Zora im Becken unter dem Wasserfall am Zora-Kap auf den Grund und besieg den Raubschleim. {@k56.7}
+- Tauch dort, wo es rauscht. => Sink als Zora im Becken unter dem Wasserfall am Kap Zora auf den Grund und besieg den Raubschleim. {@k56.7}
 + Herzteil
-* gero | Der hungrige Gorone | Schneeberg | gorone hunger fleisch leuchter don gero fackel braten | lullaby | dongero
-? Auf einem Vorsprung im Bergdorf friert jemand und hat dabei furchtbaren Hunger.
-- Im Schrein hängt etwas Leckeres hoch oben. => Spiel das Wiegenlied beim Kind im Goronen-Schrein, dann brennen dort Fackeln. Zünde mit einem Deku-Stab alle anderen an, bis sich der Leuchter dreht. Das geht nur im Winter.
-- Mit Schwung kommst du hinauf. => Roll als Gorone über die Rampe oben gegen den Leuchter, bis der Krug mit dem Fleisch zerbricht. Trag es ins Bergdorf und wirf es dem Goronen zu. {dongero}
+* gero | Der hungrige Gorone | Pic Hibernia | gorone hunger fleisch leuchter don gero fackel braten don gero hungry goron rock sirloin | lullaby | dongero
+? Auf einem Vorsprung in der Bergsiedlung friert jemand und hat dabei furchtbaren Hunger.
+- Im Schrein hängt etwas Leckeres hoch oben. => Spiel das Schlummerlied beim Kind im Goronen-Schrein, dann brennen dort Fackeln. Zünde mit einem Deku-Stab alle anderen an, bis sich der Leuchter dreht. Das geht nur im Winter.
+- Mit Schwung kommst du hinauf. => Roll als Gorone über die Rampe oben gegen den Leuchter, bis der Krug mit dem Felsenfilet zerbricht. Trag es in die Bergsiedlung und wirf es dem Goronen zu. {dongero}
 + Don Geros Maske
-* froesche | Der verstreute Chor | Schneeberg | frosch frösche chor don gero dirigent frühling | dongero | @w35.7
+* froesche | Der verstreute Chor | Pic Hibernia | frosch frösche chor don gero dirigent frühling frog choir | dongero | @w35.7
 ? Ein Dirigent wartet im Frühling auf seine Sänger, und die sitzen überall.
 - Sprich sie mit der Maske des Dirigenten an. => Ein Frosch sitzt am Waschplatz in Unruh-Stadt, einer im Sumpf nahe dem Deku-Palast. {@w33.0 @w33.1|@w35.7}
 - Zwei andere sind verzaubert und wütend. => Zwei tauchen auf, wenn du den Zwischengegner Gekko besiegst: im Dämmerwald-Tempel und im Schädelbucht-Tempel. {@w32.6 @w32.7|@w35.7}
-- Dann muss nur noch der Frühling kommen. => Besieg Goht und geh im selben Zyklus im Bergdorf mit Don Geros Maske zu den Fröschen am Teich. {@w35.7}
+- Dann muss nur noch der Frühling kommen. => Besieg Goht und geh im selben Zyklus in der Bergsiedlung mit Don Geros Maske zu den Fröschen am Teich. {@w35.7}
 + Herzteil
-* rennen | Das große Goronen-Rennen | Schneeberg | gorone rennen rennbahn goldstaub flasche | goht | @w41.3
+* rennen | Das große Goronen-Rennen | Pic Hibernia | gorone rennen rennbahn goldstaub flasche goron race gold dust | goht | @w41.3
 ? Wenn der Schnee schmilzt, öffnet hinter den Zwillingsinseln eine Rennbahn.
 - Spreng dir den Weg frei. => Besieg Goht und öffne im selben Zyklus mit einem Pulverfass den Felsen bei den Zwillingsinseln.
 - Magie ist Tempo. => Roll als Gorone, sammle unterwegs die Krüge ein und schneide keine Kurve zu eng. {@w41.3}
 + Flasche mit Goldstaub
-* schmied | Der beste Stahl | Schneeberg | schmied schwert vergoldet rasiermesser goldstaub gabora zubora | firearrow|hot | sword:3
+* schmied | Der beste Stahl | Pic Hibernia | schmied schwert vergoldet rasiermesser goldstaub gabora zubora gilded sword razor | firearrow|hot | sword:3
 ? Zwei Schmiede haben ein eiskaltes Problem: Ihr Ofen ist zu.
-- Es muss heiß werden. => Tau den Ofen beim Schmied im Bergdorf mit Feuerpfeilen oder heißem Quellwasser auf. Nach Goht ist er schon offen.
+- Es muss heiß werden. => Tau den Ofen beim Schmied in der Bergsiedlung mit Feuerpfeilen oder heißem Quellwasser auf. Nach Goht ist er schon offen.
 - Lass es am ersten Tag da. => Gib am 1. Tag dein Schwert und 100 Rubine ab. Am nächsten Tag ist das Rasiermesser-Schwert fertig. {sword:2}
 - Für das Beste fehlt noch Gold. => Bring das Rasiermesser-Schwert und den Goldstaub vom Goronen-Rennen im selben Zyklus. {sword:3}
 + Vergoldetes Schwert
-* fass | Die Pulverfass-Prüfung | Schneeberg | pulverfass gorone bombe prüfung händler | goron | keg
+* fass | Die Pulverfass-Prüfung | Pic Hibernia | pulverfass gorone bombe prüfung händler powder keg | goron | keg
 ? Ein riesiger Gorone verkauft nur an Leute, die nicht zittern.
-- Er friert vor seinem eigenen Laden. => Sprich als Gorone mit dem Medigoron im Goronendorf.
+- Er friert vor seinem eigenen Laden. => Sprich als Gorone mit dem Medigoron im Goronen-Dorf.
 - Renn los und denk an die Lunte. => Trag das Pulverfass zu den Zwillingsinseln und spreng dort den großen Felsen, bevor es explodiert. {keg}
 + Du darfst Pulverfässer kaufen
-* shiro | Der Soldat, den keiner sieht | Ikana | shiro soldat unsichtbar stein maske elixier auge | lens epona | stone|@w41.6
+* shiro | Der Soldat, den keiner sieht | Ikana | shiro soldat unsichtbar stein maske elixier auge stone mask stein-maske | lens epona | stone|@w41.6
 @1 ? Auf dem Weg nach Ikana steht ein Kreis aus Steinen, in dem niemand steht. Angeblich.
 @2 ? In einer gut bewachten Festung ruft jemand um Hilfe, den niemand sieht.
 @1 - Schau genauer hin. => Benutz auf dem Weg nach Ikana im Steinkreis das Auge der Wahrheit.
 @2 - Schau genauer hin. => Benutz im Hof der Piratenfestung das Auge der Wahrheit.
 - Er ist schwach vom vielen Winken. => Gib Shiro ein rotes oder blaues Elixier. {stone|@w41.6}
-+ Stein-Maske (Gegner übersehen dich)
-* geister | Vier Schwestern im Geisterhaus | Ikana | irrlicht schwestern geisterhaus händler poe kampf | gibdo | @w54.6
++ Felsmaske (Gegner übersehen dich)
+* geister | Vier Schwestern im Geisterhaus | Ikana | irrlicht schwestern geisterhaus händler poe kampf poe sisters | gibdo | @w54.6
 ? Neben dem Haus mit der Spieluhr kassiert einer Eintritt für Geister.
-- Bring Pfeile und etwas Zeitgefühl mit. => Zahl im Geisterhaus im Tal von Ikana 30 Rubine für den Kampf.
+- Bring Pfeile und etwas Zeitgefühl mit. => Zahl im Geisterhaus im Ikana-Canyon 30 Rubine für den Kampf.
 - Eine von ihnen trickst mit Doppelgängern. => Besieg die vier Irrlicht-Schwestern in drei Minuten. Die letzte teilt sich auf: Die echte dreht sich anders. {@w54.6}
 + Herzteil
-* grab2 | Die zweite Nacht am Grab | Ikana | friedhof grab stalkinder hauptmann eisenprinz nacht 2 | captain lens | @c12.0
+* grab2 | Die zweite Nacht am Grab | Ikana | friedhof grab stalkinder hauptmann eisenprinz nacht 2 iron knuckle graveyard | captain lens | @c12.0
 ? Auf dem Friedhof tanzen sie jede Nacht um ein anderes Grab.
-- Komm in der 2. Nacht. => Befiehl den Stalkindern mit der Hauptmanns-Maske in der 2. Nacht, das Grab zu öffnen.
+- Komm in der 2. Nacht. => Befiehl den Stalkindern mit dem Helm des Hauptmanns in der 2. Nacht, das Grab zu öffnen.
 - Der Weg ist unsichtbar. => Benutz unten das Auge der Wahrheit, spreng die Wand am Ende und besieg den Eisenprinz. {@c12.0}
 + Herzteil
-* grab3 | Boris unter der Erde | Ikana | boris dampe friedhof totengräber grab nacht 3 flasche | captain | @c48.0
+* grab3 | Boris unter der Erde | Ikana | boris dampe friedhof totengräber grab nacht 3 flasche dampe | captain | @c48.0
 ? In der letzten Nacht hat ein alter Totengräber noch viel vor, aber schlechte Augen.
-- Komm in der 3. Nacht. => Lass die Stalkinder mit der Hauptmanns-Maske in der 3. Nacht das Grab öffnen und führ Boris unten herum.
+- Komm in der 3. Nacht. => Lass die Stalkinder mit dem Helm des Hauptmanns in der 3. Nacht das Grab öffnen und führ Boris unten herum.
 - Lass ihn an weichen Stellen graben. => Sammle drei blaue Flammen aus der Erde und besieg dann das große Irrlicht. {@c48.0}
 @1 + Flasche
 @2 + Herzteil
-* schrein | Der geheime Schrein | Ikana | schrein geheim fluss kämpfe mini boss lichtpfeil | lightarrow | @c96.10
+* schrein | Der geheime Schrein | Ikana | schrein geheim fluss kämpfe mini boss lichtpfeil secret shrine | lightarrow | @c96.10
 ? Flussaufwärts wartet ein Prüfer, der Herzen zählt.
 - Schwimm gegen den Strom. => Schwimm als Zora im Fluss von Ikana nach Südosten in die Höhle und schieß einen Lichtpfeil auf das Sonnenzeichen. Du brauchst viele Herzcontainer.
 - Alte Bekannte. => Besieg in den vier Räumen die Zwischengegner der vier Tempel.
 + Herzteil
-* hunde | Wer gewinnt das Hunderennen? | Romani-Ranch | hund hunde rennen wetten mamamu wahrheit | epona | @w8.5
+* hunde | Wer gewinnt das Hunderennen? | Romani-Ranch | hund hunde rennen wetten mamamu wahrheit doggy racetrack | epona | @w8.5
 ? Neben der Ranch wird gewettet, und die Tiere wissen längst, wer heute gewinnt.
 - Sie sagen es dir, wenn du sie verstehst. => Trag beim Hunderennen die Maske der Wahrheit und heb die Hunde auf. Nimm den, der am sichersten klingt.
 - Setz viel. => Gewinn auf einmal mindestens 150 Rubine, also setz 50 auf den Sieger. {@w8.5}
 + Herzteil
-* tratsch | Vier Höhlen, vier Steine | Ebene von Termina | tratschstein mitleidstein stein höhle singen farbe wahrheit | truth sonata | @w90.4
+* tratsch | Vier Höhlen, vier Steine | Ebene von Termina | tratschstein mitleidstein stein höhle singen farbe wahrheit gossip stone | truth sonata | @w90.4
 ? In vier Löchern stehen je vier Steine, und einer ist immer größer als die anderen.
 - Zeig ihnen das Gesicht der Wahrheit. => Trag bei den Steinen die Maske der Wahrheit. Die Löcher liegen in der Ebene von Termina, eins in jeder Himmelsrichtung.
-- Sing ihnen das Lied einer Gestalt. => Spiel dem großen Stein in jeder Höhle dasselbe Lied: als Deku die Sonate, als Gorone das Wiegenlied oder als Zora die Bossa Nova. {@w90.4}
+- Sing ihnen das Lied einer Gestalt. => Spiel dem großen Stein in jeder Höhle dasselbe Lied: als Deku die Sonate, als Gorone das Schlummerlied oder als Zora die Bossa Nova. {@w90.4}
 + Herzteil
 * loecher | Löcher in der Ebene | Ebene von Termina | dodongo peahat loch höhle grotte bienen wespennest ebene | bow bombs | @c7.4 @c7.0 @k7.2
 ? Rund um die Stadt ist der Boden hohler, als er aussieht.
@@ -399,24 +399,24 @@
 - Hol ihn herunter. => Schieß Tingles Ballon ab und kauf ihm eine Karte ab. Er verkauft überall auch die Karte des Nachbargebiets, eine davon billiger.
 - Es gibt ihn in jeder Gegend. => Du findest ihn im Norden der Stadt, am Weg zum Sumpf, auf der Milchstraße, bei den Zwillingsinseln, an der Schädelküste und in Ikana. {maps:6}
 + Alle 6 Karten
-* feen | Zersplitterte Feen | Ebene von Termina | große fee feen tempel verirrt splitter 15 wirbelattacke | gfmask | spin magic:2 ddef gfsword
+* feen | Zersplitterte Feen | Ebene von Termina | große fee feen tempel verirrt splitter 15 wirbelattacke stray fairy great fairy sword spin attack | gfmask | spin magic:2 ddef gfsword
 ? In jedem Tempel ruft etwas in fünfzehn Stimmen.
-- Die Maske der Großen Fee zeigt sie an. => Trag im Tempel die Maske der Großen Fee: Sie glitzert, wenn im Raum eine Fee ist. Sammle alle 15 in einem Zyklus. Die erste Quelle ist im Dämmerwald. {spin}
-- Im Norden wartet mehr Magie. => Bring 15 Feen aus dem Schneeberg-Tempel zur Quelle am Schneeberg. {magic:2}
-- Am Meer wartet Schutz. => Bring 15 Feen aus dem Schädelbucht-Tempel zur Quelle am Zora-Kap. {ddef}
+- Die Feenmaske zeigt sie an. => Trag im Tempel die Feenmaske: Sie glitzert, wenn im Raum eine Fee ist. Sammle alle 15 in einem Zyklus. Die erste Quelle ist im Dämmerwald. {spin}
+- Im Norden wartet mehr Magie. => Bring 15 Feen aus dem Pic-Hibernia-Tempel zur Quelle am Pic Hibernia. {magic:2}
+- Am Meer wartet Schutz. => Bring 15 Feen aus dem Schädelbucht-Tempel zur Quelle am Kap Zora. {ddef}
 - In Ikana wartet Stahl. => Bring 15 Feen aus dem Felsenturm-Tempel zur Quelle in Ikana. {gfsword}
 + Stärkere Wirbelattacke, doppelte Magie, doppelte Verteidigung, Großfeen-Schwert
-* bombentasche | Mehr Bomben | Schneeberg | bombentasche deku händler bomben größer | goron bombs:2 | bombs:3
-? Ein kleiner Händler im Goronendorf redet nur mit seinesgleichen von der schweren Sorte.
+* bombentasche | Mehr Bomben | Pic Hibernia | bombentasche deku händler bomben größer bomb bag | goron bombs:2 | bombs:3
+? Ein kleiner Händler im Goronen-Dorf redet nur mit seinesgleichen von der schweren Sorte.
 - Du brauchst schon die mittlere Tasche. => Rette in der 1. Nacht die alte Dame und kauf danach die größere Tasche im Bombenladen. {bombs:2}
-- Sprich ihn schwer an. => Kauf als Gorone beim Deku-Händler im Goronendorf für 200 Rubine die größte Tasche. {bombs:3}
+- Sprich ihn schwer an. => Kauf als Gorone beim Deku-Händler im Goronen-Dorf für 200 Rubine die größte Tasche. {bombs:3}
 + Größte Bombentasche
-* kinder | Verstecken auf dem Mond | Ganz am Ende | mond kinder masken baum grimmige gottheit verstecken | oath twinmold | fierce
+* kinder | Verstecken auf dem Mond | Ganz am Ende | mond kinder masken baum grimmige gottheit verstecken fierce deity | oath twinmold | fierce
 ? Ganz am Ende wollen fünf Kinder etwas von dir haben, und zwar alles.
 - Sammle vorher, was du kriegen kannst. => Du brauchst alle 20 normalen Masken (ohne die der Verwandlungen).
 - Gib sie her. => Sprich auf dem Mond mit den vier Kindern, die um den Baum laufen, gib ihnen die Masken und besteh ihre Prüfungen. In jeder liegt ein Herzteil. {allmasks}
-- Dann das letzte Kind. => Sprich mit dem Kind mit Majoras Maske am Baum. Es gibt dir die Maske der Grimmigen Gottheit. {fierce}
-+ Maske der Grimmigen Gottheit und 4 Herzteile
+- Dann das letzte Kind. => Sprich mit dem Kind mit Majoras Maske am Baum. Es gibt dir das Gesicht der grimmigen Gottheit. {fierce}
++ Gesicht der grimmigen Gottheit und 4 Herzteile
 @2 * angeln | Zwei Angelteiche | Sümpfe des Vergessens | angeln fisch teich angelteich köder | | fish:24
 @2 ? Im Süden und im Westen verkauft jemand Zeit am Wasser.
 @2 - Es gibt zwei Teiche mit verschiedenen Fischen. => Angle am Teich im Sumpf und am Teich an der Schädelküste. Sammle Gutscheine, damit es umsonst ist.

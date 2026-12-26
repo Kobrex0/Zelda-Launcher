@@ -69,7 +69,7 @@ function mm(file) {
   if (!one.length) return null;
   const r = { eq: {}, min: {} };
   one.forEach(o => ["eq", "min"].forEach(k => Object.entries(o[k]).forEach(([id, n]) => { r[k][id] = Math.max(r[k][id] || 0, n); })));
-  r.hat = t => one.some(o => o.hat(t));
+  r.hat = t => one.some(o => o.hat(t)); r.zyklus = Math.max(...one.map(o => o.zyklus)); // wie oft die Zeit schon zurückgedreht wurde
   // Beim Zurückreisen kommen die Feen in den Tempeln wieder, solange man ihre Belohnung nicht hat. Sicher ist das nur beim Mitlesen (live)
   if (file.live) { r.offen = s => /\|f\d$/.test(s); for (const k of ["fairy1", "fairy2", "fairy3", "fairy4"]) { r.eq[k] = r.min[k]; delete r.min[k]; } }
   return r;
@@ -95,7 +95,7 @@ function mmInfo(s) {
   Object.assign(eq, { spin: fee[1], townfairy: YES(eq.magic || w(8, 7)), owls: bits(eule), maps: bits(W[35] & 63) }, hearts(p.healthCapacity / 16 - 3, (q >>> 28) & 15, ["k31.31", "k68.31", "k95.31", "k54.31"].filter(hat).length, 4));
   min.frogs = w(35, 7) ? 4 : w(32, 6) + w(32, 7) + w(33, 0) + w(33, 1);
   [1, 2, 3, 4].forEach(n => { if (fee[n]) min["fairy" + n] = 15; });
-  return { eq, min, hat };
+  return { eq, min, hat, zyklus: p.threeDayResetCount | 0 };
 }
 
 // ---------- The Minish Cap (mGBA, EEPROM: je 8 Byte rückwärts) ----------
@@ -270,7 +270,9 @@ function newest(dir, re) {
   for (const n of names) { if (!re.test(n)) continue; const f = path.join(dir, n), t = fs.statSync(f).mtimeMs; if (!best || t > best.t) best = { f, t }; }
   return best && best.f;
 }
-const watchShip = (dir, kind, on, L) => poll(1500, () => { const f = newest(dir, kind === "soh" ? /^file[1-3]\.sav$/i : /^file\d\.json$/i); return f && orte((kind === "soh" ? oot : mm)(JSON.parse(fs.readFileSync(f, "utf8"))), L); }, on);
+// Neuester Spielstand; ab: nur, wenn er nach diesem Zeitpunkt geschrieben wurde
+const liesShip = (dir, kind, L, ab) => { const f = newest(dir, kind === "soh" ? /^file[1-3]\.sav$/i : /^file\d\.json$/i); return f && !(ab && fs.statSync(f).mtimeMs < ab) ? orte((kind === "soh" ? oot : mm)(JSON.parse(fs.readFileSync(f, "utf8"))), L) : null; };
+const watchShip = (dir, kind, on, L) => poll(1500, () => liesShip(dir, kind, L), on);
 const watchTmc = (file, on, L) => poll(1500, () => { const f = typeof file === "function" ? file() : file; return f && fs.existsSync(f) ? orte(tmc(fs.readFileSync(f)), L) : null; }, on);
 const watchDump = (file, k, on, L) => poll(500, () => (fs.existsSync(file) ? orte(decodeDump(k, fs.readFileSync(file, "utf8")), L) : null), on);
 function watchDolphin(exe, pid, title, id, on, log, L) {
@@ -285,4 +287,4 @@ function watchDolphin(exe, pid, title, id, on, log, L) {
   return () => { stop = true; try { ch.kill(); } catch (e) {} };
 }
 
-module.exports = { TP, WW, oot, mm, tmc, DBG, DOL, luaFor, decodeDump, watchShip, watchTmc, watchDump, watchDolphin, _test: { tp, ww, ss, orte, tmcSlot } };
+module.exports = { TP, WW, oot, mm, tmc, DBG, DOL, luaFor, decodeDump, liesShip, watchShip, watchTmc, watchDump, watchDolphin, _test: { tp, ww, ss, orte, tmcSlot } };

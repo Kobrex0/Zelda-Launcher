@@ -15,7 +15,7 @@ const DATEI = {
   "A Link to the Past": ["alttp"], "Link’s Awakening": ["ladx"], "Oracle of Seasons": ["oos"], "Oracle of Ages": ["ooa"], "A Link Between Worlds": ["albw"], "Tri Force Heroes": ["tfh"], "The Legend of Zelda": ["tloz"],
   "Zelda II: The Adventure of Link": ["z2"], "Breath of the Wild": ["botw"], "Freshly-Picked Tingle’s Rosy Rupeeland": ["rupeeland"], "Tingle’s Balloon Trip of Love": ["balloon"]
 };
-let H, LIST = {}, S = null, LIVE = ""; // H aus tracker.js: cfg(), save(), win(), file (quests.json), how(title, name, emu): wie mitgelesen wird oder null
+let H, LIST = {}, S = null, LIVE = ""; // H aus tracker.js: cfg(), save(), win(), file (quests.json), how(title, name, emu): wie mitgelesen wird oder null, jetzt(title, name, emu, ab): gespeicherter Stand oder null
 
 // ---------- Texte ----------
 function lies(text, fassung) {
@@ -55,24 +55,31 @@ function stand(name) { const s = laden(), x = s[name] = s[name] || {}; x.q = x.q
 function sichern() { try { fs.mkdirSync(path.dirname(H.file), { recursive: true }); fs.writeFileSync(H.file + ".tmp", JSON.stringify(S)); fs.renameSync(H.file + ".tmp", H.file); } catch (e) { console.error("quests.json: " + e.message); } }
 const melde = name => { const w = H.win(); if (w && !w.isDestroyed()) w.webContents.send("quest-live", { name, stand: stand(name), live: LIVE === name }); };
 // Einmal Erkanntes bleibt: in Majora’s Mask setzt die Hymne der Zeit viele Merker zurück
-function gelesen(name, r) {
-  const L = liste(name); if (!L) return; S = null; const x = stand(name), neu = werte(L, r); let anders = LIVE !== name; LIVE = name;
+function gelesen(name, r, datei) { // datei: nur der gespeicherte Stand, das Spiel läuft nicht
+  const L = liste(name); if (!L) return; S = null; const x = stand(name), neu = werte(L, r); let anders = !datei && LIVE !== name; if (!datei) LIVE = name;
+  // Zeit zurückgedreht: Angefangenes beginnt wieder vorn. Was wirklich bleibt, wird gleich darunter neu erkannt
+  if (r.zyklus && r.zyklus !== x.zyklus) { if (r.zyklus > x.zyklus) schritteWeg(L, x); x.zyklus = r.zyklus; anders = true; }
   L.forEach(q => { const a = x.auto[q.id] || {}, w = neu[q.id], b = {}; const s = Math.max(a.s || 0, w.s); if (s) b.s = s; if (a.d || w.d) b.d = 1; if (w.zu && !b.d && !b.s) b.zu = 1; if (JSON.stringify(a) !== JSON.stringify(b)) { anders = true; x.auto[q.id] = b; } });
   if (anders) { x.gelesen = 1; sichern(); melde(name); }
 }
+function schritteWeg(L, x) { L.forEach(q => { if (!q.haupt) vonVorn(q, x); }); }
+// Eine angefangene Quest zurück auf Schritt 1, ihr Name bleibt aufgedeckt
+function vonVorn(q, x, auch) { const u = x.q[q.id] || {}, a = x.auto[q.id] || {}; if (!auch && fertig(u, a)) return; delete x.auto[q.id]; if (u.a === 2 || a.s || u.s) x.q[q.id] = { a: 2 }; }
 function ende(name) { if (LIVE === name) { LIVE = ""; melde(name); } }
 const an = title => (H && (H.cfg().quest || {})[title]) === true;
 
 function init(h) {
   H = h; const on = (n, f) => ipcMain.handle(n, (_, ...a) => f(...a)), namen = title => [...new Set([0, 1, 2, 3].map(i => T.name(title, i)).filter(n => DATEI[n]))];
   on("quest-info", (title, emu) => { title = String(title); const N = namen(title); return N.length ? { namen: N, on: an(title), gefragt: (H.cfg().quest || {})[title] !== undefined, how: H.how(title, N[0], emu) } : null; });
-  on("quest-open", name => { name = String(name); const L = liste(name); if (!L) throw new Error("Für dieses Spiel gibt es keinen Quest-Helfer."); S = null; return { liste: L, stand: stand(name), live: LIVE === name }; });
+  on("quest-open", (name, title, emu) => { name = String(name); title = String(title); const L = liste(name); if (!L) throw new Error("Für dieses Spiel gibt es keinen Quest-Helfer."); S = null;
+    if (LIVE !== name && an(title) && namen(title).includes(name)) try { const r = H.jetzt(title, name, emu, stand(name).ab); if (r) gelesen(name, r, true); } catch (e) { console.error("Quest-Helfer: " + e.message); }
+    S = null; return { liste: L, stand: stand(name), live: LIVE === name }; });
   on("quest-on", async (title, v) => { title = String(title); if (!namen(title).length) return; const c = H.cfg(); c.quest = c.quest || {}; c.quest[title] = !!v; await H.save(); });
   // p: { a: 1 Spur gesehen, 2 aufgedeckt; t: Tippstufe; s: Schritt; d: fertig; l: ganze Lösung }
   on("quest-set", (name, id, p) => { name = String(name); if (!(liste(name) || []).some(q => q.id === id) || !p) return null; S = null; const x = stand(name), q = x.q[id] = x.q[id] || {}; ["a", "t", "s", "d", "l"].forEach(k => { if (Number.isInteger(p[k])) q[k] = p[k]; }); sichern(); return x; });
   // was: "alles" = neues Spiel, "schritte" = nur angefangene Quests zurück auf Schritt 1 (Zeit zurückgedreht), sonst die id einer Quest
   on("quest-reset", (name, was) => { name = String(name); const L = liste(name); if (!L) return null; S = null; const x = stand(name);
-    if (was === "alles") delete S[name]; else L.filter(q => was === "schritte" ? !q.haupt : q.id === was).forEach(q => { const u = x.q[q.id] || {}, a = x.auto[q.id] || {}; if (was === "schritte" && fertig(u, a)) return; delete x.auto[q.id]; if (u.a) x.q[q.id] = { a: 2 }; else if (a.s) x.q[q.id] = { a: 2 }; });
+    if (was === "alles") S[name] = { ab: Date.now() }; else if (was === "schritte") schritteWeg(L, x); else L.filter(q => q.id === was).forEach(q => vonVorn(q, x, true)); // ab: ältere Spielstände gehören zum alten Spiel
     const r = stand(name); sichern(); return r; });
 }
 const fertig = (u, a) => (u.d !== undefined ? !!u.d : !!a.d);

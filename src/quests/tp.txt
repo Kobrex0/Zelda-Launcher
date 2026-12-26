@@ -4,7 +4,7 @@
 ? Drei ruhige Tage auf dem Land. Genieß sie.
 - Kleine Gefallen führen zu großen Geschenken. => Fang für die Verkäuferin Sera einen Fisch, damit ihre Katze heimkommt: Du brauchst dafür die Angel. Die gibt es, wenn du einer Schwangeren den Korb bringst. {rod}
 - Die Kinder wollen Vorführungen. => Kauf bei Sera die Schleuder und zeig den Kindern Schleuder und Holzschwert. {slingshot}
-- Ein Affe hat jemanden entführt. => Folg Taro in den Phirone-Wald, hol bei Colin die Laterne und befrei ihn. {lantern}
+- Ein Affe hat jemanden entführt. => Folg Taro in den Phirone-Wald, hol bei Pumu am Waldeingang die Laterne und befrei ihn. {lantern}
 * h2 | Vier Pfoten | Schloss Hyrule | | lantern | tears|sword:2 shield
 ? Die Welt ist grau, und du siehst sie von weiter unten.
 - Eine Stimme auf deinem Rücken weiß den Weg. => Brich im Kerker die Kiste, grab dich unter dem Gitter durch und folg Midna durch die Kanalisation und über die Dächer.
@@ -48,7 +48,7 @@
 - Ein Kind mit Trompete versteckt sich im Wald. => Folg dem Horror-Kid im Heiligen Hain. Heul am Stein und lös das Rätsel mit den springenden Wächtern: Sie bewegen sich spiegelverkehrt zueinander. {sword:3}
 * h12 | Wüstenburg | Gerudo-Wüste | | sword:3 | spinner mirror
 ? Hinter der Wüste stand einmal ein Gefängnis. Einige Insassen sind noch da.
-- Ein alter Freund am See kennt eine Kanone. => Sprich am Hylia-See mit Auru auf dem Turm und gib Falbi (der Mann mit der Kanone) seine Notiz. {memo}
+- Ein alter Freund am See kennt eine Kanone. => Sprich am Hylia-See mit Auru auf dem Turm und gib dem Mann mit der Kanone am Ufer seine Notiz. {memo}
 - Vier Geister tragen das Licht weg. => Such in der Burg als Wolf die vier Irrlichter mit der Nase. Danach bekommst du den Gleiter. {spinner}
 - Er steht wieder auf. => Stallord: Fahr mit dem Gleiter gegen seine Wirbel. Danach springst du zwischen den Schienen hin und her und rammst den Kopf. {mirror}
 * h13 | Bergruine | Schneegipfel | | mirror | mirror:2
@@ -73,7 +73,7 @@
 - Sechs Eulen, sechs Zeichen. => Verschieb mit dem Kopierstab sechs Eulenstatuen in Hyrule. Shads Karte zeigt, wo sie stehen. {skychars:6}
 * h17 | Kumula, die Stadt in den Wolken | Himmel | | skychars:6 | mirror:4
 ? Eine Kanone im Keller wartet auf Reisende.
-- Sie muss erst repariert werden. => Zeig Shad das volle Buch und lass Midna die Kanone zu Falbi am Hylia-See warpen (300 Rubine).
+- Sie muss erst repariert werden. => Zeig Shad das volle Buch und lass Midna die Kanone zum Kanonen-Mann am Hylia-See warpen (300 Rubine).
 - Von Ranke zu Ranke. => Nutz Hühner und Ventilatoren. Hol den Doppelgreifhaken. {clawshot:2}
 - Zieh ihn herunter. => Argorok: Zieh mit den Eisenstiefeln am Schwanz. Danach mit dem Doppelgreifhaken um ihn herum auf den Rücken. {mirror:4}
 * h18 | Palast der Schatten | Schattenreich | | mirror:4 | sword:4 sols

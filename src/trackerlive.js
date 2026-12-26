@@ -53,7 +53,7 @@ const SHIP = {
     // permanentSceneFlags stimmt nur beim Laden und zu Tagesbeginn, dazwischen gilt cycleSceneFlags
     const n = V.find(n => b.readFloatLE(n + 708) === 1000) || V.find(n => n === merk.n), Z = n === undefined ? null : i => n + 712 + i * 20, u = (i, p, z) => b.readUInt32LE(Z ? Z(i) + z : 248 + i * 28 + p);
     merk.n = n; // bei Szenenwechseln ist screenScale kurz kleiner
-    return { playerData: { healthCapacity: b.readUInt16LE(52), isMagicAcquired: b[64], isDoubleMagicAcquired: b[65], doubleDefense: b[66], owlActivationFlags: b.readUInt16LE(70) }, equips: { equipment: b.readUInt16LE(108) },
+    return { playerData: { healthCapacity: b.readUInt16LE(52), isMagicAcquired: b[64], isDoubleMagicAcquired: b[65], doubleDefense: b[66], owlActivationFlags: b.readUInt16LE(70), threeDayResetCount: b.readUInt16LE(42) }, equips: { equipment: b.readUInt16LE(108) },
       inventory: { items: it, upgrades: b.readUInt32LE(184), questItems: b.readUInt32LE(188), strayFairies: [...b.subarray(212, 217)] }, skullTokenCount: b.readUInt32LE(3776), weekEventReg: [...b.subarray(3832, 3932)], sicher: !!Z,
       permanentSceneFlags: Array.from({ length: 120 }, (_, i) => ({ chest: u(i, 0, 0), switch0: u(i, 4, 4), switch1: u(i, 8, 8), collectible: u(i, 16, 16) })) };
     // dieselbe Gegend in zwei Fassungen teilt sich die Merker (Play_GetOriginalSceneId); beim umgedrehten Felsenturm-Tempel nur die Truhen

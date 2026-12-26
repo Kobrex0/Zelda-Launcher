@@ -16,11 +16,11 @@
     if (I.how) {
       var l = el("label", "modown"), cb = el("input"); cb.type = "checkbox"; cb.checked = I.on; cb.onchange = function () { I.on = cb.checked; I.gefragt = true; api.questOn(g.t, cb.checked).catch(err); };
       l.appendChild(cb); l.appendChild(el("span", null, "Erkennt beim Spielen, was du geschafft hast")); c.appendChild(l);
-      c.appendChild(el("p", "note", I.how === "mesen" ? "Gilt ab dem nächsten Start. In Mesen öffnet sich dafür ein Skript-Fenster, das offen bleiben muss." : "Gilt ab dem nächsten Start. Einzelne Zwischenschritte hakst du selbst ab."));
+      c.appendChild(el("p", "note", I.how === "mesen" ? "Gilt ab dem nächsten Start. In Mesen öffnet sich dafür ein Skript-Fenster, das offen bleiben muss." : (g.emu === "soh" || g.emu === "2s2h" ? "Liest beim Öffnen deinen Spielstand und beim Spielen laufend mit (ab dem nächsten Start)." : "Gilt ab dem nächsten Start.") + " Einzelne Zwischenschritte hakst du selbst ab."));
     } else c.appendChild(el("p", "note", "Bei diesem Spiel hakst du selbst ab."));
     I.namen.forEach(function (n) { var b = btn("search", I.namen.length > 1 ? n : "Öffnen", "sm", async function () {
-      if (window.__vdlg) return; if (I.how && !LEISE[I.how] && !I.gefragt) { I.gefragt = I.on = true; api.questOn(g.t, true).catch(err); if (cb) cb.checked = true; }
-      try { fenster(n, await api.questOpen(n)); } catch (e) { err(e); } }); b.dataset.k = "quest-" + n; r.appendChild(b); });
+      if (window.__vdlg) return; if (I.how && !LEISE[I.how] && !I.gefragt) { I.gefragt = I.on = true; await api.questOn(g.t, true).catch(err); if (cb) cb.checked = true; }
+      try { fenster(n, await api.questOpen(n, g.t, g.emu)); } catch (e) { err(e); } }); b.dataset.k = "quest-" + n; r.appendChild(b); });
     c.appendChild(r); return c;
   }
   api.onQuest(function (d) { if (OFFEN && OFFEN.name === d.name) OFFEN.setz(d.stand, d.live); });
@@ -91,6 +91,7 @@
       if (t > 0) box.appendChild(text("qtipp", "Tipp:", x.t)); if (t > 1) box.appendChild(text("qgenau", "Genau:", x.l));
       var r = reihe(); if (t < 2) knopf(r, "info", t ? "Genauer" : "Kleiner Tipp", function () { setz(q, { t: t + 1, s: n }); });
       if (n < N - 1) knopf(r, "check", "Schritt geschafft", function () { setz(q, { s: n + 1, t: 0 }); });
+      if (n > (A(q).s || 0)) knopf(r, "left", "Schritt zurück", function () { setz(q, { s: n - 1, t: 0 }); });
     }
     function maleQuest() {
       var q = wo.q; kopf(q.n, q.o); if (A(q).zu && !fertig(q)) box.appendChild(el("p", "note", "Dafür fehlt dir noch etwas. Spiel erst ein Stück weiter."));
