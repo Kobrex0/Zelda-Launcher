@@ -128,6 +128,7 @@ async function findDownload(id) {
   }
   // Dolphin: zuerst die Schnittstelle, die auch Dolphins eigene Update-Suche benutzt. Die Download-Seite prüft neuerdings,
   // ob ein Browser sie öffnet, und zeigt dem Launcher dann keinen Link.
+  if (e.fixed) return { url: e.fixed.url, name: path.basename(e.fixed.url), version: e.fixed.version };
   if (e.latest) { try { const j = await getJSON(e.latest.url), a = (j.artifacts || []).find(x => x.system === e.latest.system && /^https:\/\/dl\.dolphin-emu\.org\/.+\.7z$/i.test(x.url)); if (a) return { url: a.url, name: path.basename(a.url), version: j.shortrev || path.basename(a.url) }; } catch (x) { console.warn(e.name + ":", x.message); } }
   const html = await (await netFetch(e.scrape.url)).text();
   const m = html.match(e.scrape.re);
@@ -145,7 +146,7 @@ async function findExe(dir, re, depth = 0) {
 }
 
 // Dateien und Ordner neben der Programmdatei, die dem Benutzer gehören (Einstellungen, Schlüssel, portable Daten)
-const USER_ITEMS = ["portable", "User", "user", "portable.txt", "portable.ini", "config.ini", "qt-config.ini", "settings.xml", "settings.json", "keys.txt", "mlc01", "controllerProfiles", "gameProfiles", "melonDS.toml", "melonDS.ini", "shipofharkinian.json", "2ship2harkinian.json", "oot.otr", "oot-mq.otr", "mm.otr", "oot.o2r", "oot-mq.o2r", "mm.o2r", "mods", "Save", "saves", "sdmc", "nand", "Debugger"];
+const USER_ITEMS = ["portable", "User", "user", "portable.txt", "portable.ini", "config.ini", "qt-config.ini", "settings.xml", "settings.json", "keys.txt", "mlc01", "controllerProfiles", "gameProfiles", "melonDS.toml", "melonDS.ini", "boat2frendian.cfg", "cores", "shipofharkinian.json", "2ship2harkinian.json", "oot.otr", "oot-mq.otr", "mm.otr", "oot.o2r", "oot-mq.o2r", "mm.o2r", "mods", "Save", "saves", "sdmc", "nand", "Debugger"];
 // Pro Emulator läuft immer nur eine Installation. Ein zweiter Klick wartet auf dieselbe, sonst überschreiben sich beide.
 const installing = new Map();
 function install(id) {
@@ -278,6 +279,7 @@ function emuFor(g) { return cfg.custom[g.t] ? { exe: cfg.custom[g.t], args: cust
 
 const PADS = require("./padcfg.js");
 const RANDO = require("./rando.js");
+const ACH = require("./achievements.js");
 RANDO.init({ cfg: () => cfg, save, reload: reloadCfg, EMU, sevenZip, games: () => ZELDA.flatMap(s => s.g), win: () => win });
 function padEnv() { const e = {}; try { e.documents = app.getPath("documents"); } catch (x) {} try { e.appData = app.getPath("appData"); } catch (x) {} e.localAppData = process.env.LOCALAPPDATA || (e.appData ? path.join(path.dirname(e.appData), "Local") : ""); return e; }
 function applyPads(id) { const e = cfg.emuPaths[id]; try { return e ? PADS.apply(id, e.exe, cfg, padEnv()) : false; } catch (x) { console.error(x); return false; } }
@@ -951,12 +953,16 @@ async function launchNow(title, slot, mode, np) {
   const mods = mode === "mods"; if (mods && (!MODS.kindOf(g0) || cfg.custom[g0.t])) throw new Error(cfg.custom[g0.t] ? "Für dieses Spiel ist ein eigenes Programm eingestellt. Mods gehen nur mit dem Standard-Programm." : "Für dieses Spiel gibt es keine Mods.");
   // Four Swords gibt es auch als DSi-Fassung (.nds). Die kann mGBA nicht, sie läuft in melonDS.
   const dsi = !race && !coop && !mods && g0.emu === "mgba" && !cfg.custom[g0.t] && mode !== "ap" && /\.nds$/i.test(cfg.files[title + "#" + slot] || "");
+  // Achievements nur im normalen Spiel. Was Dolphin nicht spielt, läuft dafür in RetroArch, aber nur, wenn RetroAchievements diese Spielfassung kennt
+  let ach = !race && !coop && !mods && !rr && !dsi && (!mode || mode === "normal") ? ACH.how(g0, !!cfg.custom[g0.t]) : null;
+  if (ach && ach.how === "retro") { const c = await ACH.check(title, cfg.files[title + "#" + slot]); if (c.id === 0) { ach = null; hintLater(title, "Startet ohne Achievements: RetroAchievements kennt diese Fassung der Spieldatei nicht."); } }
+  const retro = !!ach && ach.how === "retro";
   // Normales Ocarina of Time mit Majora-Masken: Die kann nur unser eigenes Programm, Spielstand und Einstellungen sind dieselben wie sonst
-  let masks = !!cfg.ootMasks && !race && !coop && !mods && !rr && (!mode || mode === "normal") && g0.emu === "soh" && !cfg.custom[g0.t];
-  let g = masks ? Object.assign({}, g0, { emu: "sohmasks" }) : mods ? Object.assign({}, g0, { emu: MODS.emu(g0) }) : race && RACEW.RACE_EMU[g0.t] && !cfg.custom[g0.t] ? Object.assign({}, g0, { emu: RACEW.RACE_EMU[g0.t] }) : coop ? Object.assign({}, g0, { emu: COOPEMU[g0.emu] }) : dsi ? Object.assign({}, g0, { emu: "melonds" }) : g0;
+  let masks = !!cfg.ootMasks && !retro && !race && !coop && !mods && !rr && (!mode || mode === "normal") && g0.emu === "soh" && !cfg.custom[g0.t];
+  let g = retro ? Object.assign({}, g0, { emu: "retroarch" }) : masks ? Object.assign({}, g0, { emu: "sohmasks" }) : mods ? Object.assign({}, g0, { emu: MODS.emu(g0) }) : race && RACEW.RACE_EMU[g0.t] && !cfg.custom[g0.t] ? Object.assign({}, g0, { emu: RACEW.RACE_EMU[g0.t] }) : coop ? Object.assign({}, g0, { emu: COOPEMU[g0.emu] }) : dsi ? Object.assign({}, g0, { emu: "melonds" }) : g0;
   if (dsi) { if (!cfg.emuPaths.melonds) await install("melonds"); if (win) win.webContents.send("game-error", { title, info: true, msg: "Die DSi-Fassung startet in melonDS. Dafür braucht melonDS den DSi-Modus mit den Systemdateien deiner eigenen Konsole." }); }
   if (installing.has(g.emu) && !cfg.custom[g.t]) throw new Error(EMU[g.emu].name + " wird gerade installiert. Bitte warte kurz.");
-  if ((race || mods) && g !== g0 && !cfg.emuPaths[g.emu]) await install(g.emu);
+  if ((race || mods || retro) && g !== g0 && !cfg.emuPaths[g.emu]) await install(g.emu);
   // „soh“ und „sohmasks“ teilen sich die Einstellungen, also nie beide gleichzeitig
   if (g0.emu === "soh" && !cfg.custom[g0.t] && !coop) for (const id of masks ? ["soh", "sohmasks"] : ["sohmasks"]) if (shipCh[id] && alive(shipCh[id])) throw new Error(EMU[id].name + " läuft noch. Bitte zuerst schließen.");
   // Koop und Majora-Masken: eigenes Programm aus dem Launcher, wird bei Bedarf eingerichtet oder erneuert
@@ -1028,7 +1034,7 @@ async function launchNow(title, slot, mode, np) {
     if (app0) start = app0; else if (win) win.webContents.send("game-error", { title, info: true, msg: "Das ist eine .cia-Datei. Azahar fragt jetzt, ob es sie installieren soll: mit „Yes“ bestätigen, danach Azahar schließen und nochmal auf „Spielen“ klicken." });
   }
   // Spielstände in den Saves-Ordner umlenken
-  let sv = { args: [] }; const sm = masks ? "masks" : mode;
+  let sv = { args: [] }; const sm = masks ? "masks" : retro ? "ach" : mode;
   if (!cfg.custom[g.t]) await SICHER.soon(SAVES.folderName(g.t));
   // Erst hier, ohne Warten bis prepare: Ein gleichzeitiger Start eines anderen Spiels soll den Ordner nicht mehr ändern können
   if (coop) SAVES.setCoopTag(coopDir); if (race) SAVES.setRaceTag(raceDir); if (mode === "ap") SAVES.setApTag(np.tag); if (mode === "rando") SAVES.setRandoTag(randoTag(g, slot));
@@ -1036,7 +1042,7 @@ async function launchNow(title, slot, mode, np) {
   if (svDir) for (const x of live.values()) if (alive(x.ch) && x.dir === svDir && x.rom === rom) throw new Error(title + " läuft schon mit diesem Spielstand. Bitte zuerst schließen.");
   if (svDir) { const env = padEnv(); env.busy = () => exeRuns(e.exe); if (g.emu === "dolphin") { try { env.dolphinUser = path.dirname(PADS.dolphinConf(e.exe, env)); } catch (x) {} } sv = SAVES.prepare(g, sm, e.exe, rom, env, cfg); if (sv.note && win) win.webContents.send("game-error", { title, msg: sv.note, info: true }); }
   // Majora-Masken im Spielstand: einsetzen, wenn das Programm sie kennt, sonst vorher beiseitelegen
-  if (g0.emu === "soh" && !cfg.custom[g.t] && !race && !coop) { const d = SAVES.gameDir(g, sm); if (masks) OOTM.open(d); else OOTM.close(d); }
+  if (g0.emu === "soh" && !retro && !cfg.custom[g.t] && !race && !coop) { const d = SAVES.gameDir(g, sm); if (masks) OOTM.open(d); else OOTM.close(d); }
   // Debug-Modus im Spiel an: Eine neue Datei 1 hätte sonst gleich alle Items („Vanilla Debug Save File“). Wer das will, kann es im Spiel weiter einstellen.
   if (/^soh/.test(g.emu) && !cfg.custom[g.t]) try { const f = SR.confFile(g.emu, e.exe), j = SR.readConf(f), k = "CVars.gDeveloperTools.DebugSaveFileMode"; if (SR.getP(j, k) === undefined) { SR.setP(j, k, 0); SR.writeConf(f, j); } } catch (x) { console.error("Debug-Spielstand:", x); }
   if (coop && !coopRando && g.emu === "sohkoop") { const n = OOTM.randoFiles(SAVES.gameDir(g, "coop")); if (n.length) hintLater(title, "Datei " + n.join(" und ") + " im Spielmenü " + (n.length > 1 ? "sind Randomizer-Spielstände" : "ist ein Randomizer-Spielstand") + ". Nimm für diesen Raum eine andere oder eine neue Datei."); }
@@ -1048,6 +1054,9 @@ async function launchNow(title, slot, mode, np) {
   }
   if ((mode === "rando" || race) && g.t === "Twilight Princess" && g.emu === "dolphin" && !cfg.custom[g.t]) extra = await RANDO.tpCard(g, slot, sv.gciDir, !!race);
   if (g.emu === "melonds" && !cfg.custom[g.t]) { if (md && md.run) md.run = SAVES.plainFile(md.run, padEnv(), svDir); else start = SAVES.plainFile(start, padEnv(), svDir); }
+  if (retro) { // Zugangsdaten stehen nur während des Spiels in einer Datei neben RetroArch
+    start = SAVES.plainFile(start, padEnv(), svDir); const r = await ACH.retroArgs(g.t, e.exe, sv.dir), a0 = sv.after; extra = r.args; sv.after = () => { r.after(); if (a0) a0(); };
+  }
   let args = mode === "netplay" ? [] : langArgs(g).concat(extra, sv.args || [], md ? md.args : [], md && md.full ? md.full : e.args(md ? md.run : start));
   const shipRace = race && (g.emu === "soh" || g.emu === "2s2h") && !cfg.custom[g.t];
   const rw = shipRace ? await shipRacePrep(g, e, race) : race ? racePrep(g, e, args, race, rom) : null;
@@ -1069,7 +1078,7 @@ async function launchNow(title, slot, mode, np) {
   }
   // Dolphin: Warnung bei NKit-Abbildern und die Frage nach Nutzungsdaten überspringen, beides hält den Start an.
   // Gilt nur für diesen Start, Nutzungsdaten bleiben dabei aus.
-  if (g.emu === "dolphin" && !cfg.custom[g.t]) args = ["-C", "Dolphin.Interface.SkipNKitWarning=True", "-C", "Dolphin.Analytics.PermissionAsked=True"].concat(args);
+  if (g.emu === "dolphin" && !cfg.custom[g.t]) args = ["-C", "Dolphin.Interface.SkipNKitWarning=True", "-C", "Dolphin.Analytics.PermissionAsked=True"].concat(ACH.dolphinArgs(!!ach), args);
   if (mode === "ap" && !cfg.custom[g.t]) {
     // Die Archipelago-Clients lesen den Speicher des Emulators: Übertaktung und geänderte Speichergröße stören dabei
     if (g.emu === "dolphin") args = ["-C", "Dolphin.Core.OverclockEnable=False", "-C", "Dolphin.Core.RAMOverrideEnable=False"].concat(args);
@@ -1147,7 +1156,7 @@ async function launchNow(title, slot, mode, np) {
   if (mods) modCh[g.emu] = ch;
   ch.__exe = e.exe; startedBy.add(ch); { const d = SAVES.folderName(g.t); ch.on("exit", () => { startedBy.delete(ch); setTimeout(() => SICHER.run(d), 1500); }); ch.on("error", () => startedBy.delete(ch)); }
   if (coopEnd) { let done = false; const fin = () => { if (!done) { done = true; coopEnd(); } }; ch.on("exit", fin); ch.on("error", () => { fin(); if (sv.after) sv.after(); }); }
-  ch.on("error", err => { end(); if (apUndo) apUndo(); if (shipOut) SHIP.cleanup(shipOut); if (rw && raceCur === rw) raceStop(); if (win) { win.webContents.send("game-error", { title, msg: err.message }); if (mode !== "netplay") win.webContents.send("game-run", { title, on: false, play: cfg.play[title] }); } });
+  ch.on("error", err => { end(); if (apUndo) apUndo(); if (retro) sv.after(); if (shipOut) SHIP.cleanup(shipOut); if (rw && raceCur === rw) raceStop(); if (win) { win.webContents.send("game-error", { title, msg: err.message }); if (mode !== "netplay") win.webContents.send("game-run", { title, on: false, play: cfg.play[title] }); } });
   ch.on("exit", end); if (apUndo) ch.on("exit", () => setTimeout(apUndo, 1000));
   if (shipOut) ch.on("exit", () => { SHIP.cleanup(shipOut);
     // ältere Versionen beenden sich nach dem Erstellen der Spieldaten: dann einfach nochmal starten lassen
@@ -1161,6 +1170,7 @@ async function launchNow(title, slot, mode, np) {
   ch.unref();
   return true;
 }
+ACH.init({ first: INSTANCE === 1, cfg: () => cfg, save, version: VERSION, dataDir: DATA, games: () => ZELDA.flatMap(s => s.g), safe: require("electron").safeStorage, sevenZip, discId: f => { try { return ROMID.discId(f); } catch (e) { return null; } } }, ipcMain);
 // ---- Archipelago (Multiworld) mit PopTracker ----
 require("./ap.js").init({ cfg: () => cfg, save, reload: reloadCfg, EMU, sevenZip, win: () => win, install, launch: (t, s, o) => launchGame(t, s, "ap", o), runs: exe => exeRuns(exe), backup: d => SICHER.soon(d), log: t => olog("Archipelago", t),
   dotnet: (key, ver) => RANDO.ensureDotnet(key, sevenZip, ver),

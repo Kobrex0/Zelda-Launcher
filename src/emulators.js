@@ -9,6 +9,8 @@ module.exports = {
   cemu:   { name: "Cemu", systems: "Wii U", gh: "cemu-project/Cemu", asset: /windows-x64\.zip$/i, exe: /^Cemu\.exe$/i, args: r => ["-g", r], page: "https://github.com/cemu-project/Cemu/releases" },
   // Nur für Archipelago (ap.js). "opt": „Alle installieren“ lässt es aus.
   bizhawk:{ name: "BizHawk", systems: "NES · SNES · GB · GBA · N64 · DS (nur für Archipelago)", opt: true, gh: "TASEmulators/BizHawk", asset: /win-x64\.zip$/i, exe: /^EmuHawk\.exe$/i, args: r => [r], page: "https://github.com/TASEmulators/BizHawk/releases" },
+  // Nur für Achievements (achievements.js). Feste Version, die Kerne für die einzelnen Konsolen lädt der Launcher beim ersten Start dazu.
+  retroarch:{ name: "RetroArch", systems: "NES · SNES · Game Boy · GBA · DS · N64 (nur für Achievements)", opt: true, note: "Wird beim ersten Start eines Spiels mit Achievements installiert (rund 200 MB).", fixed: { url: "https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch.7z", version: "1.22.2" }, exe: /^retroarch\.exe$/i, args: r => [r], page: "https://www.retroarch.com/?page=platforms" },
   // Nur für Mods (mods.js)
   dusklight:{ name: "Dusklight", systems: "Twilight Princess (PC-Port mit Mod-Loader)", opt: true, note: "Wird beim ersten Start von Twilight Princess mit Mods installiert.", gh: "TwilitRealm/dusklight", asset: /win32-x86_64\.zip$/i, exe: /^Dusklight\.exe$/i, args: r => ["--dvd", r], page: "https://github.com/TwilitRealm/dusklight/releases" },
   ukmm:   { name: "UKMM", systems: "Breath of the Wild (Mod-Manager)", opt: true, note: "Nur für Breath-of-the-Wild-Mods im Format .bnp nötig.", gh: "NiceneNerd/UKMM", asset: /windows-msvc\.zip$/i, exe: /^ukmm\.exe$/i, args: () => [], page: "https://github.com/NiceneNerd/UKMM/releases" },

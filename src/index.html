@@ -545,6 +545,8 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--b
 .questbox input[type=search]{margin-top:12px;width:100%;box-sizing:border-box}
 .qspur,.qtipp,.qgenau,.qweg{margin:12px 0 0;padding:12px 14px;border-radius:10px;border:1px solid var(--bd);line-height:1.5;font-size:14.5px}
 .qspur{font-style:italic}.qtipp{border-left:4px solid var(--acc)}.qgenau{border-left:4px solid #e2b23a}.qweg{color:var(--tx3);font-size:13px;padding:8px 14px}
+#achBox .row,.achdlg .row{display:flex;gap:8px;margin:8px 0}.achform{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.achform input{flex:1 1 180px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:13px}
+.achrow{display:flex;gap:12px;align-items:flex-start;padding:9px 6px;border-top:1px solid var(--bd);font-size:13px;color:var(--tx2)}.achrow>div{flex:1;min-width:0}.achrow b{display:block;color:var(--tx)}.achrow svg{flex:none;margin-top:1px;opacity:.45}.achrow.done svg{opacity:1;color:var(--acc)}.achrow .achp{white-space:nowrap}
 .manbg{flex-direction:column;align-items:stretch;justify-content:flex-start;background:rgba(0,0,0,.88)}
 .manhead,.manfoot{display:flex;align-items:center;gap:12px;padding:10px 16px;color:#eee}.manhead span{opacity:.75;flex:1}.manfoot{justify-content:center}.mannum{min-width:70px;text-align:center}
 .manstage{flex:1;min-height:0;overflow:auto;display:flex;padding:12px;outline:none;cursor:pointer;perspective:1800px}.manpage{margin:auto;flex:none;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.6)}
@@ -1583,6 +1585,7 @@ html:has(.kons:not(.konsweg)){overflow:hidden}body:has(.kons:not(.konsweg)) #toa
    <button class="set-tab" type="button" role="tab" data-cat="ordner"><svg class="ic s18" aria-hidden="true"><use href="#i-hdd"/></svg><span><b>Speicherorte</b><small>Spiele, Saves, Cover …</small></span></button>
    <button class="set-tab" type="button" role="tab" data-cat="controller"><svg class="ic s18" aria-hidden="true"><use href="#i-keyboard"/></svg><span><b>Controller</b><small>Tasten, Test, Emulatoren</small></span></button>
    <button class="set-tab" type="button" role="tab" data-cat="fenster"><svg class="ic s18" aria-hidden="true"><use href="#i-window"/></svg><span><b>Konsolen-Modus</b><small>Spiele im Launcher-Fenster</small></span></button>
+   <button class="set-tab" type="button" role="tab" data-cat="erfolge"><svg class="ic s18" aria-hidden="true"><use href="#i-trophy"/></svg><span><b>Achievements</b><small>An, aus und Konto</small></span></button>
    <button class="set-tab" type="button" role="tab" data-cat="bilder"><svg class="ic s18" aria-hidden="true"><use href="#i-image"/></svg><span><b>Bilder</b><small>Cover und Artworks</small></span></button>
    <button class="set-tab" type="button" role="tab" data-cat="quellen"><svg class="ic s18" aria-hidden="true"><use href="#i-book"/></svg><span><b>Quellen / Inspiration</b><small>Webseiten und Projekte</small></span></button>
   </div>
@@ -1594,6 +1597,10 @@ html:has(.kons:not(.konsweg)){overflow:hidden}body:has(.kons:not(.konsweg)) #toa
     <p class="note">Das Spiel füllt das Launcher-Fenster. Zurück zur Bibliothek kommst du mit dem Home-Knopf am Controller, mit Strg+Pos1 (oder Strg+Umschalt+H), oder indem du Ansicht und Menü eine Sekunde lang hältst. Das Spiel ist dann angehalten, online läuft es weiter. Nochmal drücken führt zurück ins Spiel. F11 oder Alt+Enter schaltet auch im Spiel das Vollbild um.</p>
     <p class="note">Beim Xbox-Controller öffnet Windows mit dem Home-Knopf zusätzlich die Game Bar. Ausschalten kannst du das in den Windows-Einstellungen unter „Spiele“ → „Game Bar“.</p>
     <p class="note">Ein eigenes Fenster behalten: Dolphin und Azahar im Online-Raum und Spiele mit Archipelago, weil du dort die Menüs und Fenster daneben brauchst.</p></div>
+   <div class="set-sec" data-cat="erfolge"><h3>Achievements</h3><label class="modown"><input type="checkbox" id="achOn"><span>Mit Achievements spielen</span></label>
+    <p class="note">Die Achievements kommen vom Fan-Projekt RetroAchievements und erscheinen direkt im Spiel. Auf jeder Spielseite kannst du sie auch einzeln ausschalten. In Online-Räumen, Rennen, Randomizern und mit Mods sind sie immer aus.</p>
+    <div id="achBox"></div>
+    <p class="note">Keine Achievements gibt es für die Spiele von Nintendo 3DS und Wii U.</p></div>
    <div class="set-sec" data-cat="bilder"><h3 class="set-h"><span>Bilder</span><button id="covDirBtn" class="btn sm" type="button"><svg class="ic s14" aria-hidden="true"><use href="#i-folder"/></svg><span>Cover-Ordner öffnen</span></button></h3><p class="note">Der Launcher nimmt die Cover aus dem Cover-Ordner (änderbar unter „Speicherorte“), ein Unterordner pro Spiel. Neue Bilder erscheinen, sobald du wieder ins Fenster klickst.</p><p class="path" id="covDir"></p></div>
    <div class="set-sec" data-cat="quellen"><h3>Quellen / Inspiration</h3><p class="note">Auf diese Webseiten und Projekte bezieht sich der Launcher. Ein Klick öffnet die Seite im Browser. Danke an alle, die daran arbeiten!</p><div id="srcList"></div></div>
   </div>
@@ -1650,6 +1657,7 @@ html:has(.kons:not(.konsweg)){overflow:hidden}body:has(.kons:not(.konsweg)) #toa
 <script src="tracker-ui.js"></script>
 <script src="quests-ui.js"></script>
 <script src="masks-ui.js"></script>
+<script src="achievements-ui.js"></script>
 <script src="steuerung-ui.js"></script>
 <script src="anleitung-ui.js"></script>
 <script src="slots-ui.js"></script>

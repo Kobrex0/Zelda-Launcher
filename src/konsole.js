@@ -8,7 +8,7 @@ const FAKE = process.env.ZL_KONSOLE || ""; // Tests: nachgebauter Helfer (Node-S
 const KEYS = ["Control+Home", "Control+Shift+H"];
 // Vollbild-Schalter der Emulatoren: Nur so verschwinden ihre Menüleisten. Der Helfer verkleinert das Vollbild danach auf das Launcher-Fenster.
 // Dolphin zeigt mit -b nur das Spiel, ohne sein Hauptfenster. Die PC-Ports haben keine Menüleiste.
-const FULL = { mesen: ["--fullscreen"], mgba: ["-f"], melonds: ["-f"], azahar: ["-f"], cemu: ["-f"], dolphin: ["-b", "-C", "Dolphin.Display.Fullscreen=False"] };
+const FULL = { retroarch: ["-f"], mesen: ["--fullscreen"], mgba: ["-f"], melonds: ["-f"], azahar: ["-f"], cemu: ["-f"], dolphin: ["-b", "-C", "Dolphin.Display.Fullscreen=False"] };
 let H = null, helper = null;
 const S = new Map(); // pid -> Spiel
 const wait = ms => new Promise(r => setTimeout(r, ms));

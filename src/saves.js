@@ -17,7 +17,7 @@ function folderName(title) { return String(title).replace(/[<>:"/\\|?*\u0000-\u0
 //   normal                    Saves\<Spiel>                  mit Majora-Masken   …\Majora-Masken          Mit Mods   …\Mods
 //   Randomizer                …\Randomizer[\Seed …]          Rennen              …\Rennen\<Rennen>        Archipelago …\Archipelago\<Slot und Raum>
 //   Koop                      …\Koop, mit Majora-Masken …\Koop\Majora-Masken, als Randomizer …\Koop\Randomizer <Seed>
-//   Online-Räume              …\Online
+//   Online-Räume              …\Online                       mit Achievements in RetroArch …\Achievements
 // Ein zweites Launcher-Fenster am selben PC ist ein zweiter Spieler: Koop und Rennen bekommen dort noch „Fenster 2“ dazu.
 let RACE_TAG = "", AP_TAG = "", COOP_TAG = "", RANDO_TAG = "", WIN_TAG = "";
 const tagOf = t => t ? folderName(String(t)).slice(0, 60).trim() : "";
@@ -28,10 +28,10 @@ function setRandoTag(t) { RANDO_TAG = tagOf(t); }
 function setWindow(n) { WIN_TAG = n > 1 ? "Fenster " + n : ""; }
 const MASKS = "Majora-Masken";
 const isR = m => !!m && m !== "normal" && m !== "netplay"; // eigener Ordner: nichts aus den Programmordnern übernehmen
-const SUBDIR = { rando: () => ["Randomizer", RANDO_TAG], race: () => ["Rennen", RACE_TAG || "Rennen", WIN_TAG], ap: () => ["Archipelago", AP_TAG || "Spieler"], coop: () => ["Koop", WIN_TAG, COOP_TAG], mods: () => ["Mods"], masks: () => [MASKS], online: () => ["Online"] };
+const SUBDIR = { rando: () => ["Randomizer", RANDO_TAG], race: () => ["Rennen", RACE_TAG || "Rennen", WIN_TAG], ap: () => ["Archipelago", AP_TAG || "Spieler"], coop: () => ["Koop", WIN_TAG, COOP_TAG], mods: () => ["Mods"], ach: () => ["Achievements"], masks: () => [MASKS], online: () => ["Online"] };
 function gameDir(g, mode) { return path.join(DIRS.get("saves"), folderName(g.t), ...(SUBDIR[mode] ? SUBDIR[mode]().filter(Boolean) : [])); }
 // Ordner anderer Startarten und Ablagen: gehören nie zum Spielstand des Ordners, in dem sie liegen
-const FOREIGN = /^(Koop|Rennen|Archipelago|Mods|Dusklight|Online|Randomizer( \d+)?|Majora-Masken|Alte Spielstände|Sicherung vor .*|Fenster \d+|Seed .*)$/i;
+const FOREIGN = /^(Koop|Rennen|Archipelago|Mods|Achievements|Dusklight|Online|Randomizer( \d+)?|Majora-Masken|Alte Spielstände|Sicherung vor .*|Fenster \d+|Seed .*)$/i;
 const own = d => { try { return fs.readdirSync(d).filter(n => !FOREIGN.test(n)); } catch (e) { return []; } };
 function hasSaves(d) { const any = p => { try { return fs.statSync(p).isDirectory() ? fs.readdirSync(p).some(n => any(path.join(p, n))) : true; } catch (e) { return false; } }; return own(d).some(n => any(path.join(d, n))); }
 // Ganzen Ordner oder Datei kopieren, mit Änderungszeiten. Verknüpfungen auf Ordner werden wieder Verknüpfungen (Windows erlaubt ohne Admin nur Junctions).
@@ -176,6 +176,19 @@ function nextToRom(rom, dir, stRe) {
   L.forEach(n => { if (!n.startsWith(base + ".")) return; const ext = n.slice(base.length);
     if (/^\.(sav|srm)$/i.test(ext)) copyIfMissing(path.join(d, n), path.join(dir, n));
     else if (stRe.test(ext)) copyIfMissing(path.join(d, n), path.join(dir, "Savestates", n)); });
+}
+
+// ---- RetroArch (nur für Achievements) ----
+// Eigener Spielstand. Beim allerersten Mal eine Kopie vom normalen: Mesen, mGBA und melonDS schreiben denselben Speicherinhalt, RetroArch erwartet nur
+// die Endung .srm. Die PC-Ports speichern ganz anders, Ocarina of Time und Majora’s Mask fangen deshalb neu an.
+function retroarch(g, mode, exe, rom, env, cfg) {
+  const dir = gameDir(g, "ach"), from = gameDir(g), key = g.t + "#ach"; fs.mkdirSync(path.join(dir, "Savestates"), { recursive: true }); cfg.onlineOwn = cfg.onlineOwn || {};
+  if (!cfg.onlineOwn[key]) {
+    const at = n => fs.statSync(path.join(from, n)).mtimeMs, L = hasSaves(dir) ? [] : own(from).filter(n => /\.(sav|srm)$/i.test(n)).sort((a, b) => at(b) - at(a)), M = new Map();
+    for (const n of L) { const to = n.replace(/\.[^.]+$/, ".srm"); if (!M.has(to.toLowerCase())) M.set(to.toLowerCase(), [path.join(from, n), path.join(dir, to)]); } // gibt es beide, zählt der neuere
+    copyAll([...M.values()]); cfg.onlineOwn[key] = true;
+  }
+  return { args: [], dir: plainDir(dir, env) };
 }
 
 // ---- melonDS ----
@@ -340,7 +353,7 @@ function masksOnly(g, mode, exe, rom, env, cfg) {
   firstCopy(cfg, g.t + "#masks", gameDir(g), gameDir(g, "masks")); linkDir(place, gameDir(g, "masks"), env.busy); return { args: [] };
 }
 
-const BY_EMU = { mesen, mgba, melonds, dolphin, azahar, cemu, soh: ship("Save"), "2s2h": ship("saves"), sohmasks: masksOnly, sohkoop: coopOnly("Save"), "2s2hkoop": coopOnly("saves") };
+const BY_EMU = { retroarch, mesen, mgba, melonds, dolphin, azahar, cemu, soh: ship("Save"), "2s2h": ship("saves"), sohmasks: masksOnly, sohkoop: coopOnly("Save"), "2s2hkoop": coopOnly("saves") };
 
 // -> { args: [...], after?: fn, note?: string, gciDir? }. Klappt es nicht, startet das Spiel nicht: Lieber kein Start als ein falscher Spielstand.
 function prepare(g, mode, exe, rom, env, cfg) {

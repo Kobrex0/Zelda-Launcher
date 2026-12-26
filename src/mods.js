@@ -374,7 +374,7 @@ async function prepare(g, slot, exe, rom, cands) {
   const dir = modDir(g, slot); await fsp.mkdir(dir, { recursive: true }); await unpackDropped(g, slot).catch(e => console.error(e));
   const on = (await entries(g, slot)).filter(x => x.on), out = { rom, run: rom, args: [], warn: [] };
   if (kind === "dusk") { // Mods lassen sich auch in Dusklight selbst suchen und installieren, darum geht der Start auch ohne
-    const u = duskUser(g); await fsp.mkdir(u, { recursive: true }); return Object.assign(out, { full: ["--user-dir", u, "--mods", dir, "--dvd", rom] }); }
+    const u = duskUser(g); await fsp.mkdir(u, { recursive: true }); try { require("./achievements.js").dusk(duskConf(g)); } catch (e) { console.error("Achievements in Dusklight:", e); } return Object.assign(out, { full: ["--user-dir", u, "--mods", dir, "--dvd", rom] }); }
   if (!on.length) throw new Error("Es ist kein Mod eingeschaltet. Füge auf der Spielseite unter „Mods“ einen hinzu oder schalte einen ein.");
   if (kind === "ship") await shipStage(g, exe, on);
   else if (kind === "azahar") out.warn = await azStage(g, exe, rom, on);

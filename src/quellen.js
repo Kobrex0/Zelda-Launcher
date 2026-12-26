@@ -13,6 +13,8 @@
     ["melonDS", "Nintendo DS", GH + "melonDS-emu/melonDS"],
     ["Azahar", "Nintendo 3DS", GH + "azahar-emu/azahar"],
     ["Cemu", "Wii U", GH + "cemu-project/Cemu"],
+    ["RetroAchievements", "Achievements der Fans für fast alle Spiele hier, mit eigenem Konto", "https://retroachievements.org"],
+    ["RetroArch", "Startet Spiele mit Achievements, dazu die Kerne Mesen, Snes9x, Gambatte, mGBA, melonDS DS und Mupen64Plus-Next", "https://www.retroarch.com"],
     ["BizHawk", "Emulator für Archipelago", GH + "TASEmulators/BizHawk"],
     ["Ship of Harkinian", "PC-Port von Ocarina of Time, Grundlage für den Koop", GH + "HarbourMasters/Shipwright"],
     ["2 Ship 2 Harkinian", "PC-Port von Majora’s Mask, für „Maus & Tastatur“ mit eigener Ergänzung", GH + "HarbourMasters/2ship2harkinian"],
