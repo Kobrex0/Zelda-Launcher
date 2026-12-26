@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Boat2Frendian</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse 70% 60% at 50% 42%,#13231F 0%,#0B1110 70%);color:#F2F5EF;font:15px/1.5 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 48px;user-select:none}
+svg{width:56px;margin-bottom:14px;filter:drop-shadow(0 0 14px rgba(255,209,107,.28))}
+h1{font:400 30px/1.15 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#FFF2D6;margin:0 0 22px}
+section{width:100%;background:#131F1D;border:1px solid #304840;border-radius:10px;padding:22px 24px}
+section[hidden]{display:none}
+h2{font-size:18px;font-weight:650;margin:0 0 6px}
+p{margin:0;color:#B0C7BD}
+.path{margin:16px 0 0;padding:10px 12px;background:#0B1110;border:1px solid #304840;border-radius:8px;color:#F2F5EF;overflow-wrap:anywhere;max-height:92px;overflow:auto;user-select:text}
+.note{font-size:13px;color:#91A99F;margin-top:8px;min-height:20px}
+.err{font-size:13px;color:#FF817A;margin-top:6px}
+.err:empty{display:none}
+.row{display:flex;gap:10px;margin-top:16px}
+.row .go{margin-left:auto}
+button{font:600 14px/1 inherit;font-family:inherit;height:38px;padding:0 18px;border-radius:8px;border:1px solid #304840;background:#18302B;color:#F2F5EF;cursor:pointer}
+button:hover{border-color:#56E3B4}
+button.go{background:#56E3B4;border-color:#56E3B4;color:#0B211B}
+button.go:hover{background:#85F0CC}
+button:focus-visible{outline:2px solid #FFD16B;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+button[hidden]{display:none}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 100 87" aria-hidden="true"><g fill="#FFD16B"><polygon points="50,2 74,43.5 26,43.5"/><polygon points="26,43.5 50,85 2,85"/><polygon points="74,43.5 98,85 50,85"/></g></svg>
+<h1>Willkommen bei Boat2Frendian</h1>
+<section id="s1">
+ <h2>Wo sollen deine Daten liegen?</h2>
+ <p>Spiele, Spielstände, Cover, Mods und alles andere kommen in diesen Ordner.</p>
+ <div class="path" id="path"></div>
+ <div class="note" id="note"></div>
+ <div class="err" id="e1" role="alert"></div>
+ <div class="row"><button id="pick" type="button">Anderen Ordner wählen …</button><button id="std" type="button" hidden>Standard</button><button id="next" class="go" type="button">Weiter</button></div>
+</section>
+<section id="s2" hidden>
+ <h2>Verknüpfung auf dem Desktop anlegen?</h2>
+ <p>Auf deinem Desktop gibt es noch keine Verknüpfung zu Boat2Frendian.</p>
+ <div class="err" id="e2" role="alert"></div>
+ <div class="row"><button id="back" type="button">Zurück</button><button id="no" class="r" type="button" style="margin-left:auto">Nein</button><button id="yes" class="go" type="button" style="margin-left:0">Ja, anlegen</button></div>
+</section>
+<script>
+var $ = function (i) { return document.getElementById(i); }, B = [].slice.call(document.querySelectorAll("button"));
+function draw(i) {
+  $("path").textContent = i.root; $("std").hidden = i.standard;
+  $("note").textContent = i.da ? "Hier liegen schon Daten von Boat2Frendian. Sie bleiben, wie sie sind, und werden weiter benutzt." : "Du kannst jeden Ordner später in den Einstellungen unter „Speicherorte“ ändern.";
+}
+// Immer nur eine Sache gleichzeitig; Fehler stehen im sichtbaren Schritt
+async function run(err, fn) {
+  $(err).textContent = ""; B.forEach(function (b) { b.disabled = true; });
+  try { await fn(function (r) { if (r && r.fehler) throw new Error(r.fehler); return r; }); } catch (e) { $(err).textContent = e.message; }
+  B.forEach(function (b) { b.disabled = false; });
+}
+function step(n) { $("s1").hidden = n !== 1; $("s2").hidden = n !== 2; }
+$("pick").onclick = function () { run("e1", async function (ok) { draw(ok(await erst.ordner())); }).then(function () { $("next").focus(); }); };
+$("std").onclick = function () { run("e1", async function (ok) { draw(ok(await erst.standard())); }).then(function () { $("next").focus(); }); };
+$("next").onclick = function () { run("e1", async function (ok) { if (ok(await erst.weiter()).verknuepfung) step(2); else ok(await erst.fertig()); }).then(function () { if (!$("s2").hidden) $("yes").focus(); }); };
+$("back").onclick = function () { step(1); $("next").focus(); };
+$("no").onclick = function () { run("e2", async function (ok) { ok(await erst.fertig()); }); };
+$("yes").onclick = function () { run("e2", async function (ok) { ok(await erst.verknuepfung()); ok(await erst.fertig()); }); };
+erst.info().then(function (i) { draw(i); $("next").focus(); });
+</script>
+</body>
+</html>
