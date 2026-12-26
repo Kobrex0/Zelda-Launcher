@@ -1,5 +1,5 @@
 Backups
 =======
-ZUSAMMENSETZEN.bat legt hier bei jeder neuen Version einen Unterordner "Version x" an:
+Hier liegt zu jeder abgeloesten Version ein Unterordner "Version x":
 den fertigen Launcher als ZIP und den Quellcode. Diese Backups werden nie automatisch geloescht.
 Eine alte Version zurueckholen: ZIP auspacken und Boat2Frendian.exe starten.
